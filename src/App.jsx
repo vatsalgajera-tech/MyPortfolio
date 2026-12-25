@@ -441,23 +441,26 @@ export default function App() {
             <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-7">
                 <p className="text-balance text-2xl font-medium leading-[1.3] tracking-[-0.02em] text-fg md:text-3xl">
-                  I&apos;m an MCA student at Dharmsinh Desai University and a
-                  Data Analyst Intern at Medkart Pharmacy.
+                  I&apos;m pursuing an MCA at Dharmsinh Desai University while
+                  working as a Data Analyst Intern at Medkart Pharmacy, bridging
+                  analytical rigor with production software engineering.
                 </p>
                 <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-                  My work spans data analysis, machine learning and full-stack
-                  development, with projects in sales analytics, insurance
-                  management, procurement and image classification. I&apos;m
-                  interested in data analytics, data science and AI/ML
-                  opportunities.
+                  Across data analytics, predictive modeling, and full-stack
+                  architecture, I engineer systems that turn complex operational
+                  data into measurable decisions — from star-schema Power BI
+                  pipelines and multi-target ML models to CNN-based vision
+                  classifiers and role-based web platforms. I&apos;m actively
+                  seeking high-impact roles in Data Analytics, Data Science, and
+                  AI/ML Engineering.
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-2.5">
                   {[
-                    "SQL & Python",
-                    "Power BI",
-                    "Machine Learning",
-                    "Full-Stack Development",
+                    "Analytical SQL & Python",
+                    "BI & Dimensional Modeling",
+                    "Predictive ML & Deep Learning",
+                    "Full-Stack Architecture",
                   ].map((pill) => (
                     <span
                       key={pill}
