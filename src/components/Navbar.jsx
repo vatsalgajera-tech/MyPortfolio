@@ -67,19 +67,19 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-[80]">
-      {/* Feathered backdrop blur + gradient fade — zero hard edge */}
+      {/* Feathered backdrop blur + gradient fade — smooth transition like Hero bars */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-28 backdrop-blur-md transition-opacity duration-300 ${
+        className={`pointer-events-none absolute inset-x-0 top-0 h-32 backdrop-blur-md transition-opacity duration-300 ${
           scrolled
-            ? "bg-gradient-to-b from-bg via-bg/80 to-transparent opacity-100"
-            : "bg-gradient-to-b from-bg/75 to-transparent opacity-80"
+            ? "bg-gradient-to-b from-black via-black/75 to-transparent opacity-100"
+            : "bg-gradient-to-b from-black/80 via-black/40 to-transparent opacity-85"
         }`}
         style={{
           maskImage:
-            "linear-gradient(to bottom, black 45%, rgba(0,0,0,0.6) 72%, transparent 100%)",
+            "linear-gradient(to bottom, black 30%, rgba(0,0,0,0.65) 60%, rgba(0,0,0,0.2) 82%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, black 45%, rgba(0,0,0,0.6) 72%, transparent 100%)",
+            "linear-gradient(to bottom, black 30%, rgba(0,0,0,0.65) 60%, rgba(0,0,0,0.2) 82%, transparent 100%)",
         }}
       />
       <div className="container-x relative flex h-[72px] items-center justify-between gap-4">

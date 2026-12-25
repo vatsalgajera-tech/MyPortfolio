@@ -136,9 +136,14 @@ export const education = [
 export const projects = [
   {
     title: "PolicyKart",
-    subtitle: "InsurTech Sales & Management Platform · Next.js + PostgreSQL",
+    subtitle: "InsurTech Sales & Management Platform · Next.js 16 + PostgreSQL",
     description:
-      "An insurance platform for Life, Vehicle and Health policies, with Admin, Agent and Customer portals, role-based access and eligibility-filtered policy links.",
+      "Agent-centric insurance platform for Life, Vehicle & Health policies built with Next.js 16, React 19 & PostgreSQL.",
+    highlights: [
+      "Admin, Agent & Customer portals with RBAC and KYC document verification",
+      "Automated eligibility-filtered policy links, claims & online payments",
+      "Net commission engine (GST, TDS & platform fee) with CSV/PDF exports",
+    ],
     tech: [
       "Next.js",
       "React.js",
@@ -152,38 +157,15 @@ export const projects = [
     },
   },
   {
-    title: "VendorBridge AI",
-    subtitle: "AI-Powered Procurement ERP · MERN Stack · Odoo x KSV Hackathon",
-    description:
-      "A procurement ERP covering RFQs, quotation comparison, approvals, purchase orders, invoices and analytics.",
-    tech: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "JWT",
-      "Redux",
-      "AI Scoring",
-    ],
-    links: {
-      source: "https://github.com/vatsalgajera-tech/VendorBridge-AI",
-    },
-  },
-  {
-    title: "Sales Analysis Dashboard",
-    subtitle: "Data Analysis & Visualization Project · SQL + Power BI + Python",
-    description:
-      "Analysis of 58K+ AdventureWorks sales records using a star schema, DAX measures and Power BI dashboards.",
-    tech: ["Python", "Pandas", "NumPy", "Power BI", "Dashboard", "SQL"],
-    links: {
-      source: "https://github.com/vatsalgajera-tech/Sales-Analysis-Dashboard",
-    },
-  },
-  {
     title: "Ride Fare & Delay Prediction",
     subtitle: "Predictive Machine Learning Project · Python + Scikit-Learn",
     description:
-      "Machine learning models that estimate fare and travel time and classify delay risk.",
+      "Machine learning system predicting ride fare, estimated travel time and delay risk from traffic, demand & driver features.",
+    highlights: [
+      "Linear Regression models for fare estimation & travel duration",
+      "Logistic Regression classifier for Low vs High delay risk",
+      "EDA across city, weather & traffic patterns with actual-vs-predicted plots",
+    ],
     tech: [
       "Python",
       "Pandas",
@@ -201,7 +183,12 @@ export const projects = [
     title: "Smile Face Classification",
     subtitle: "Deep Learning & Computer Vision · TensorFlow + Keras",
     description:
-      "A CNN built with TensorFlow and Keras to classify faces as smiling or non-smiling.",
+      "Custom Convolutional Neural Network (CNN) built from scratch with TensorFlow & Keras for binary facial expression classification.",
+    highlights: [
+      "Image preprocessing pipeline resizing faces to 128×128 and normalizing (0–1)",
+      "Custom CNN layers trained for Smile vs Non-Smile binary classification",
+      "Saved trained model weights for batch inference on unseen test images",
+    ],
     tech: [
       "Python",
       "TensorFlow",
@@ -215,10 +202,30 @@ export const projects = [
     },
   },
   {
+    title: "Sales Analysis Dashboard",
+    subtitle: "Data Analysis & Visualization Project · SQL + Power BI + Python",
+    description:
+      "Interactive sales reporting pipeline over 58K+ AdventureWorks DW 2019 records using SQL, Power BI & Python.",
+    highlights: [
+      "Star schema data model (FactInternetSales + Calendar, Customer & Product dims)",
+      "Custom DAX measures & budget-vs-actual variance tracking",
+      "Python script (generate_pbix.py) to automate .pbix report generation",
+    ],
+    tech: ["Python", "Pandas", "NumPy", "Power BI", "DAX", "SQL"],
+    links: {
+      source: "https://github.com/vatsalgajera-tech/Sales-Analysis-Dashboard",
+    },
+  },
+  {
     title: "COVID-19 Data Analytics",
     subtitle: "Data Analysis & Visualization Project · Python + Pandas",
     description:
-      "Data cleaning, exploratory analysis and visualization of pandemic trends using Python.",
+      "End-to-end exploratory data analysis and statistical visualization covering both global trends and India state-level data.",
+    highlights: [
+      "Data cleaning, missing-value handling & feature engineering on CSV/Excel datasets",
+      "Time-series growth rate, correlation & country-wise comparative analysis",
+      "India state-wise deep dive visualized with Matplotlib & Seaborn",
+    ],
     tech: [
       "Python",
       "Pandas",
@@ -400,33 +407,6 @@ export const achievements = {
       "Bounty Master",
     ],
   },
-};
-
-export const profileHighlights = {
-  interests: [
-    "Data Science",
-    "Data Analytics",
-    "Data Engineering",
-    "Machine Learning",
-    "Artificial Intelligence",
-    "Open Source",
-  ],
-
-  coursework: [
-    "Data Structures & Algorithms",
-    "Database Management Systems",
-    "Object-Oriented Programming",
-    "Software Engineering",
-  ],
-
-  focus: [
-    "Research & Development",
-    "OpenCV & Computer Vision",
-    "Deep Learning",
-    "Natural Language Processing",
-    "Digital Image Processing",
-    "AI Engineering",
-  ],
 };
 
 export const certifications = [
@@ -910,24 +890,5 @@ export const badges = [
     color: "#FFA116",
     initials: "LC",
     image: "/images/badges/Leetcode-Top_SQL_50.png",
-  },
-];
-
-export const quotes = [
-  {
-    text: "The best way to predict the future is to invent it.",
-    author: "Alan Kay",
-  },
-  {
-    text: "First, solve the problem. Then, write the code.",
-    author: "John Johnson",
-  },
-  {
-    text: "Simplicity is prerequisite for reliability.",
-    author: "Edsger W. Dijkstra",
-  },
-  {
-    text: "Programs must be written for people to read, and only incidentally for machines to execute.",
-    author: "Harold Abelson",
   },
 ];

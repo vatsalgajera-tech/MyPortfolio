@@ -9,7 +9,7 @@ const commands = {
   experience:
     "1. Data Analyst Intern @ Medkart Pharmacy (Ahmedabad, Dec 2026–Present) — Applying SQL and Python to pharmacy business data.\n2. Data Science Intern @ Zidio Development (2025, 2 months) — Explored data and practised predictive modelling.\n3. Python Dev Intern @ Infotact Solutions (2025, 2 months) — Strengthened Python & OOP through project work.\n4. Web Dev Intern @ Creative Insight IT Academy (2024, 1 month) — Built my foundation in web development.",
   projects:
-    "1. PolicyKart (Next.js, PostgreSQL, RBAC)\n2. VendorBridge AI — Procurement ERP (MERN, AI Scoring)\n3. Sales Analysis Dashboard (SQL, Power BI, Python — 58K+ records)\n4. Ride Fare & Delay Prediction (Python, Scikit-Learn)\n5. Smile Face Classification (TensorFlow, Keras, CNN)\n6. COVID-19 Data Analytics (Python, Pandas, Seaborn)",
+    "1. PolicyKart (Next.js, PostgreSQL, RBAC)\n2. Ride Fare & Delay Prediction (Python, Scikit-Learn)\n3. Smile Face Classification (TensorFlow, Keras, CNN)\n4. Sales Analysis Dashboard (SQL, Power BI, Python — 58K+ records)\n5. COVID-19 Data Analytics (Python, Pandas, Seaborn)",
   skills:
     "Languages & CS: SQL, Python, Java, JavaScript, HTML, CSS, Data Structures, Algorithms, OOP\nAnalytics & BI: Data Analysis, Cleaning, EDA, Visualization, Statistics, Power BI, DAX, Excel, Tableau\nData Science & AI: ML, Deep Learning, AI, Computer Vision, Digital Image Processing, Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn, TensorFlow, Keras, OpenCV\nWeb & DB: React.js, Next.js, Node.js, Express.js, FastAPI, Tailwind CSS, JWT, RBAC, MySQL, PostgreSQL, MongoDB\nTools: Git, GitHub, Jupyter Notebook, Postman, Vercel",
   achievements:

@@ -170,8 +170,8 @@ export default function ProjectVisual({ title }) {
             AdventureWorks DW 2019 · Power BI + SQL
           </span>
         </div>
-        <div className="grid flex-1 grid-cols-5 gap-3 p-3">
-          <div className="col-span-3 flex flex-col gap-3">
+        <div className="grid flex-1 grid-cols-1 gap-3 p-3 sm:grid-cols-5">
+          <div className="flex flex-col gap-3 sm:col-span-3">
             <div className="rounded-lg border border-line p-3">
               <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
                 Star Schema · FactInternetSales
@@ -180,7 +180,7 @@ export default function ProjectVisual({ title }) {
                 58K+ internet sales records modeled with DAX measures
               </p>
             </div>
-            <div className="flex flex-1 items-end gap-[3px] rounded-lg border border-line p-3">
+            <div className="flex h-28 flex-1 items-end gap-[3px] rounded-lg border border-line p-3 sm:h-auto">
               {bars.map((h, i) => {
                 const minH = Math.max(12, Math.round(h * 0.45));
                 const maxH = Math.min(92, Math.round(h * 1.15));
@@ -203,7 +203,7 @@ export default function ProjectVisual({ title }) {
               })}
             </div>
           </div>
-          <div className="col-span-2 flex flex-col gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:col-span-2 sm:flex sm:flex-col">
             <div className="rounded-lg border border-ember/40 bg-ember/10 p-3">
               <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-ember-2">
                 Records
@@ -234,16 +234,6 @@ export default function ProjectVisual({ title }) {
 
   // Generic clean architecture diagram for remaining projects
   const configs = {
-    "VendorBridge AI": {
-      tag: "MERN · AI SCORING · PROCUREMENT ERP",
-      left: { t: "RFQ Request", s: "buyer workflow" },
-      mid: { t: "AI Scoring", s: "vendor ranking" },
-      right: [
-        { t: "Quotations", s: "auto comparison" },
-        { t: "Approvals", s: "PO generation" },
-        { t: "Analytics", s: "spend insights" },
-      ],
-    },
     "Ride Fare & Delay Prediction": {
       tag: "SCIKIT-LEARN · REGRESSION · CLASSIFICATION",
       left: { t: "Trip Features", s: "distance · traffic" },
@@ -276,7 +266,7 @@ export default function ProjectVisual({ title }) {
     },
   };
 
-  const cfg = configs[title] || configs["VendorBridge AI"];
+  const cfg = configs[title] || configs["Ride Fare & Delay Prediction"];
 
   return (
     <svg

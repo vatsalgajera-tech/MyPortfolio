@@ -31,6 +31,7 @@ import ProjectVisual from "./components/ProjectVisual";
 import HeroCanvas from "./components/ui/HeroCanvas";
 import CountUp from "./components/ui/CountUp";
 import CustomCursor from "./components/ui/CustomCursor";
+import HeroChartCard from "./components/ui/HeroChartCard";
 
 const inlineCliCommands = {
   help: "Available: about, experience, projects, skills, contact, clear, sudo",
@@ -39,7 +40,7 @@ const inlineCliCommands = {
   experience:
     "1. Data Analyst Intern @ Medkart Pharmacy (Dec 2026–Present, Ahmedabad)\n2. Data Science Intern @ Zidio Development (2025, 2 mos)\n3. Python Dev Intern @ Infotact Solutions (2025, 2 mos)\n4. Web Dev Intern @ Creative Insight IT Academy (2024, 1 mo)",
   projects:
-    "01 PolicyKart (Next.js, PostgreSQL)\n02 VendorBridge AI (MERN, AI Scoring)\n03 Sales Analysis Dashboard (SQL, Power BI, Python)\n04 Ride Fare & Delay Prediction (Scikit-Learn)\n05 Smile Face Classification (TensorFlow, Keras, CNN)\n06 COVID-19 Data Analytics (Python, Pandas, Seaborn)",
+    "01 PolicyKart (Next.js, PostgreSQL)\n02 Ride Fare & Delay Prediction (Scikit-Learn)\n03 Smile Face Classification (TensorFlow, Keras, CNN)\n04 Sales Analysis Dashboard (SQL, Power BI, Python)\n05 COVID-19 Data Analytics (Python, Pandas, Seaborn)",
   skills:
     "Languages: SQL, Python, Java, JavaScript\nData/ML: Pandas, NumPy, Scikit-Learn, TensorFlow, Keras, Power BI\nWeb: Next.js, React, Node.js, Express, FastAPI, Tailwind\nDB: PostgreSQL, MySQL, MongoDB",
   contact: `Email: ${personalInfo.email} | GitHub: github.com/vatsalgajera-tech | LinkedIn: linkedin.com/in/vatsalgajera`,
@@ -344,19 +345,23 @@ export default function App() {
               </span>
             </div>
 
-            {/* Massive 2-tone Hero Title */}
-            <div className="mt-8">
-              <h1 className="text-[clamp(3.8rem,16vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
-                <span className="block text-fg">Vatsal</span>
-                <span className="outline-text block transition-colors duration-700 hover:text-fg">
-                  Gajera
-                </span>
-              </h1>
+            {/* Massive Hero Title + 3D Interactive Chart Card */}
+            <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h1 className="text-[clamp(3.1rem,15vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
+                  <span className="block text-fg">Vatsal</span>
+                  <span className="block text-fg">Gajera</span>
+                </h1>
+              </div>
+
+              <div className="hidden lg:flex lg:col-span-5 justify-end">
+                <HeroChartCard />
+              </div>
             </div>
 
             {/* Pitch + CTAs */}
             <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-              <p className="max-w-xl text-balance text-lg leading-relaxed text-muted md:text-xl lg:col-span-7">
+              <p className="max-w-2xl text-lg leading-[1.65] text-muted md:text-xl lg:col-span-7">
                 I turn business data into clear reports and predictions using
                 SQL, Python and Power BI. I also build the web apps that put
                 them to work.
@@ -413,10 +418,10 @@ export default function App() {
             {/* KPI Metrics Strip */}
             <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
               {[
+                { n: 10, s: "+", d: 0, l: "Projects" },
+                { n: 1783, s: "", d: 0, l: "CodeChef rating" },
                 { n: 1450, s: "+", d: 0, l: "DSA problems" },
                 { n: 5, s: "★", d: 0, l: "HackerRank" },
-                { n: 1783, s: "", d: 0, l: "CodeChef rating" },
-                { n: 10, s: "+", d: 0, l: "Projects" },
                 { n: 8.03, s: "", d: 2, l: "MCA CGPA" },
               ].map((stat) => (
                 <div key={stat.l} className="flex flex-col gap-1.5">
@@ -451,7 +456,7 @@ export default function App() {
 
             <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-7">
-                <p className="text-balance text-xl font-normal leading-[1.5] tracking-[-0.015em] text-fg md:text-2xl">
+                <p className="text-xl font-normal leading-[1.55] tracking-[-0.015em] text-fg md:text-2xl">
                   I&apos;m a Data Analyst Intern at Medkart Pharmacy and an MCA
                   student at Dharmsinh Desai University (2025–2027).
                 </p>
@@ -492,35 +497,35 @@ export default function App() {
                       whoami.yaml
                     </span>
                   </div>
-                  <dl className="space-y-3.5 p-5 font-mono text-[13px] sm:p-6">
-                    <div className="grid grid-cols-[100px_1fr] gap-3">
+                  <dl className="space-y-3.5 p-4 font-mono text-[12px] sm:p-6 sm:text-[13px]">
+                    <div className="grid grid-cols-[84px_1fr] gap-2 sm:grid-cols-[100px_1fr] sm:gap-3">
                       <dt className="text-ember-2">status:</dt>
                       <dd className="flex items-center gap-2 text-fg/90">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse-dot" />
                         interning at Medkart Pharmacy
                       </dd>
                     </div>
-                    <div className="grid grid-cols-[100px_1fr] gap-3">
+                    <div className="grid grid-cols-[84px_1fr] gap-2 sm:grid-cols-[100px_1fr] sm:gap-3">
                       <dt className="text-ember-2">role:</dt>
                       <dd className="text-fg/90">Data Analyst Intern</dd>
                     </div>
-                    <div className="grid grid-cols-[100px_1fr] gap-3">
+                    <div className="grid grid-cols-[84px_1fr] gap-2 sm:grid-cols-[100px_1fr] sm:gap-3">
                       <dt className="text-ember-2">based_in:</dt>
                       <dd className="text-fg/90">
                         Ahmedabad · {liveIstClock || "--:--:--"} IST
                       </dd>
                     </div>
-                    <div className="grid grid-cols-[100px_1fr] gap-3">
+                    <div className="grid grid-cols-[84px_1fr] gap-2 sm:grid-cols-[100px_1fr] sm:gap-3">
                       <dt className="text-ember-2">focus:</dt>
                       <dd className="text-fg/90">
                         Data Analytics · Machine Learning · Full-Stack
                       </dd>
                     </div>
-                    <div className="grid grid-cols-[100px_1fr] gap-3">
+                    <div className="grid grid-cols-[84px_1fr] gap-2 sm:grid-cols-[100px_1fr] sm:gap-3">
                       <dt className="text-ember-2">education:</dt>
                       <dd className="text-fg/90">MCA, Dharmsinh Desai Univ.</dd>
                     </div>
-                    <div className="grid grid-cols-[100px_1fr] gap-3">
+                    <div className="grid grid-cols-[84px_1fr] gap-2 sm:grid-cols-[100px_1fr] sm:gap-3">
                       <dt className="text-ember-2">dsa:</dt>
                       <dd className="text-fg/90">1450+ problems · CodeChef 3★</dd>
                     </div>
@@ -622,7 +627,7 @@ export default function App() {
                       <li
                         key={exp.company}
                         ref={(el) => (expCardRefs.current[i] = el)}
-                        className="relative pl-9 md:pl-12"
+                        className="relative pl-7 sm:pl-9 md:pl-12"
                       >
                         <span
                           className={`absolute left-0 top-8 grid h-[15px] w-[15px] place-items-center rounded-full border-2 bg-bg transition-colors duration-300 ${isActive ? "border-ember" : "border-line-strong"
@@ -636,7 +641,7 @@ export default function App() {
                         </span>
 
                         <article
-                          className={`rounded-2xl border bg-surface p-6 transition-colors duration-500 md:p-8 ${isActive ? "border-ember/40" : "border-line"
+                          className={`rounded-2xl border bg-surface p-5 transition-colors duration-500 sm:p-6 md:p-8 ${isActive ? "border-ember/40" : "border-line"
                             }`}
                         >
                           <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -758,7 +763,7 @@ export default function App() {
                   <article className="relative overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_-20px_80px_rgba(0,0,0,0.45)]">
                     <div className="grid md:min-h-[min(68vh,660px)] md:grid-cols-2">
                       {/* Left Content */}
-                      <div className="flex min-w-0 flex-col p-7 md:p-10 lg:p-12">
+                      <div className="flex min-w-0 flex-col p-5 sm:p-7 md:p-10 lg:p-12">
                         <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.28em] text-muted">
                           <span className="text-ember">
                             {String(i + 1).padStart(2, "0")}
@@ -774,9 +779,26 @@ export default function App() {
                         <p className="mt-3 font-serif text-xl italic text-ember-2 md:text-2xl">
                           {proj.subtitle}
                         </p>
-                        <p className="mt-6 max-w-prose leading-relaxed text-muted">
+                        <p className="mt-5 max-w-prose leading-relaxed text-muted">
                           {proj.description}
                         </p>
+
+                        {proj.highlights && (
+                          <ul className="mt-4 space-y-2">
+                            {proj.highlights.map((item, idx) => (
+                              <li
+                                key={idx}
+                                className="flex gap-2.5 text-sm leading-relaxed text-fg/85"
+                              >
+                                <span
+                                  className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-ember"
+                                  aria-hidden="true"
+                                />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
 
                         <div className="mt-auto pt-8">
                           <ul className="flex flex-wrap gap-2">
@@ -815,13 +837,13 @@ export default function App() {
                       </div>
 
                       {/* Right Architecture / UI Visual */}
-                      <div className="dot-grid relative flex min-w-0 items-center border-t border-line p-6 md:border-l md:border-t-0 md:p-8 lg:p-10">
+                      <div className="dot-grid relative flex min-w-0 items-center border-t border-line p-4 sm:p-6 md:border-l md:border-t-0 md:p-8 lg:p-10">
                         <div
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(6,182,212,0.1),transparent)]"
                         />
-                        <div className="relative w-full overflow-x-auto md:overflow-visible">
-                          <div className="aspect-[16/10] min-w-[300px] sm:min-w-[400px] md:min-w-0">
+                        <div className="relative w-full">
+                          <div className="w-full md:aspect-[16/10]">
                             <ProjectVisual title={proj.title} />
                           </div>
                         </div>
@@ -915,15 +937,15 @@ export default function App() {
                       </p>
                     </div>
                   ))}
-                  <div className="border-t border-line pt-3 space-y-1.5 font-mono text-[11px] text-muted">
-                    <p>
-                      XII · 93.43% (99.91 PR) ·{" "}
-                      <span className="text-ember-2">100/100 in Statistics</span>
-                    </p>
-                    <p>
-                      X · 88.00% (99.03 PR) ·{" "}
-                      <span className="text-ember-2">96/100 in Science</span>
-                    </p>
+                  <div className="border-t border-line pt-3 space-y-2.5 font-mono text-[11px] text-muted">
+                    <div>
+                      <p>XII · 93.43% (99.91 PR)</p>
+                      <p className="text-ember-2">100/100 in Statistics</p>
+                    </div>
+                    <div>
+                      <p>X · 88.00% (99.03 PR)</p>
+                      <p className="text-ember-2">96/100 in Science</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1076,7 +1098,7 @@ export default function App() {
         {/* 07 — CONTACT */}
         <section
           id="contact"
-          className="section-line relative overflow-hidden pt-24 pb-30 md:pt-32 md:pb-14"
+          className="section-line relative overflow-hidden pt-24 pb-24 md:pt-32 md:pb-28"
         >
           <div
             aria-hidden="true"
@@ -1096,7 +1118,7 @@ export default function App() {
               </span>
             </h2>
 
-            <p className="mt-8 max-w-xl text-balance text-lg leading-relaxed text-muted">
+            <p className="mt-8 max-w-xl text-lg leading-[1.7] text-muted">
               I&apos;m open to conversations about data analytics, machine
               learning and full-stack development.
             </p>
