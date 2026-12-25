@@ -38,142 +38,153 @@ export default function HeroCanvas() {
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
 
+    // Build distributed small 3-4 node constellations across the whole screen
     const isMobile = width < 640;
-    const count = isMobile
-      ? 24
-      : Math.min(54, Math.max(32, Math.floor((width * height) / 25000)));
-    const maxDist = isMobile ? 145 : 165;
-    const cursorRadius = 185;
+    const cols = isMobile ? 3 : 5;
+    const rows = isMobile ? 4 : 3;
+    const nodes = [];
+    const edges = [];
 
-    const nodes = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      r: i % 4 === 0 ? 2.2 : 1.4,
-      isEmber: i % 4 === 0,
-      hasHalo: i % 6 === 0,
-    }));
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        // Leave a couple cells empty randomly for organic breathing room
+        if ((r + c) % 3 === 1 && Math.random() < 0.35) continue;
 
-    const pulses = Array.from({ length: isMobile ? 5 : 10 }, (_, idx) => ({
-      from: idx % count,
-      to: (idx * 3 + 1) % count,
-      t: Math.random(),
-      speed: 0.004 + Math.random() * 0.005,
-    }));
+        const cx = ((c + 0.25 + Math.random() * 0.5) / cols) * width;
+        const cy = ((r + 0.25 + Math.random() * 0.5) / rows) * height;
+        const clusterSize = 3 + (Math.random() > 0.55 ? 1 : 0);
+        const baseIdx = nodes.length;
+        const vx = (Math.random() - 0.5) * 0.22;
+        const vy = (Math.random() - 0.5) * 0.22;
+
+        for (let k = 0; k < clusterSize; k++) {
+          const angle = (k / clusterSize) * Math.PI * 2 + Math.random() * 0.8;
+          const spread = 28 + Math.random() * 48;
+          nodes.push({
+            x: cx + Math.cos(angle) * spread,
+            y: cy + Math.sin(angle) * spread,
+            vx: vx + (Math.random() - 0.5) * 0.08,
+            vy: vy + (Math.random() - 0.5) * 0.08,
+            r: k === 0 ? 2.1 : 1.3,
+            isEmber: k === 0 || (k === 2 && Math.random() > 0.4),
+            hasHalo: k === 0 && Math.random() > 0.35,
+          });
+        }
+
+        // Connect only within this small constellation (chain + 1 optional link, no spider web)
+        for (let k = 0; k < clusterSize - 1; k++) {
+          edges.push([baseIdx + k, baseIdx + k + 1]);
+        }
+        if (clusterSize >= 3 && Math.random() > 0.45) {
+          edges.push([baseIdx, baseIdx + clusterSize - 1]);
+        }
+      }
+    }
+
+    // Orange signal pulses moving smoothly along constellation edges
+    const pulses = edges
+      .filter((_, idx) => idx % 2 === 0)
+      .slice(0, isMobile ? 5 : 9)
+      .map((edge) => ({
+        from: edge[0],
+        to: edge[1],
+        t: Math.random(),
+        speed: 0.004 + Math.random() * 0.004,
+      }));
+
+    const cursorRadius = 155;
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Update node positions + gentle cursor attraction when nearby
+      // Drift each node gently (wrap around edges, no clumping)
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        if (mouse.active) {
-          const dx = mouse.x - n.x;
-          const dy = mouse.y - n.y;
-          const d = Math.hypot(dx, dy);
-          if (d < cursorRadius && d > 24) {
-            n.x += (dx / d) * 0.14;
-            n.y += (dy / d) * 0.14;
-          }
-        }
-
         n.x += n.vx;
         n.y += n.vy;
-        if (n.x < -20) n.x = width + 20;
-        if (n.x > width + 20) n.x = -20;
-        if (n.y < -20) n.y = height + 20;
-        if (n.y > height + 20) n.y = -20;
+        if (n.x < -30) n.x = width + 30;
+        if (n.x > width + 30) n.x = -30;
+        if (n.y < -30) n.y = height + 30;
+        if (n.y > height + 30) n.y = -30;
       }
 
-      // Draw neuron-to-neuron connections
-      const activeEdges = [];
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < maxDist) {
-            const alpha = 1 - dist / maxDist;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle =
-              a.isEmber || b.isEmber
-                ? `rgba(255, 106, 26, ${alpha * 0.28})`
-                : `rgba(244, 244, 245, ${alpha * 0.14})`;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-            activeEdges.push([i, j]);
-          }
-        }
+      // Draw small constellation edges (skip if wrapped across screen)
+      for (let e = 0; e < edges.length; e++) {
+        const a = nodes[edges[e][0]];
+        const b = nodes[edges[e][1]];
+        const dist = Math.hypot(b.x - a.x, b.y - a.y);
+        if (dist > 160) continue;
+
+        const alpha = 1 - dist / 160;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle =
+          a.isEmber || b.isEmber
+            ? `rgba(255, 106, 26, ${alpha * 0.32})`
+            : `rgba(244, 244, 245, ${alpha * 0.16})`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
       }
 
-      // Draw smooth cursor-to-neuron connections within cursorRadius
+      // Connect nearby nodes cleanly to cursor within cursorRadius
       if (mouse.active) {
-        for (let i = 0; i < nodes.length; i++) {
+        let connected = 0;
+        for (let i = 0; i < nodes.length && connected < 5; i++) {
           const n = nodes[i];
           const dist = Math.hypot(mouse.x - n.x, mouse.y - n.y);
           if (dist < cursorRadius) {
-            const alpha = Math.pow(1 - dist / cursorRadius, 1.2);
+            connected++;
+            const alpha = Math.pow(1 - dist / cursorRadius, 1.3);
             ctx.beginPath();
             ctx.moveTo(mouse.x, mouse.y);
             ctx.lineTo(n.x, n.y);
             ctx.strokeStyle = `rgba(255, 106, 26, ${alpha * 0.65})`;
-            ctx.lineWidth = 1.05;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
       }
 
-      // Draw traveling orange signal pulses along neuron paths
+      // Draw traveling orange dots along constellation paths
       for (let p = 0; p < pulses.length; p++) {
         const pulse = pulses[p];
         const a = nodes[pulse.from];
         const b = nodes[pulse.to];
         const dist = Math.hypot(b.x - a.x, b.y - a.y);
+        if (dist > 160) continue;
 
-        if (dist > maxDist * 1.25 || pulse.t >= 1) {
-          if (activeEdges.length > 0) {
-            const edge =
-              activeEdges[Math.floor(Math.random() * activeEdges.length)];
-            pulse.from = edge[0];
-            pulse.to = edge[1];
-            pulse.t = 0;
-          }
-        } else {
-          pulse.t += pulse.speed;
-          const px = a.x + (b.x - a.x) * pulse.t;
-          const py = a.y + (b.y - a.y) * pulse.t;
+        pulse.t += pulse.speed;
+        if (pulse.t >= 1) pulse.t = 0;
 
-          const grad = ctx.createRadialGradient(px, py, 0, px, py, 10);
-          grad.addColorStop(0, "rgba(255, 184, 107, 0.9)");
-          grad.addColorStop(0.4, "rgba(255, 106, 26, 0.45)");
-          grad.addColorStop(1, "rgba(255, 106, 26, 0)");
-          ctx.beginPath();
-          ctx.arc(px, py, 10, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
+        const px = a.x + (b.x - a.x) * pulse.t;
+        const py = a.y + (b.y - a.y) * pulse.t;
 
-          ctx.beginPath();
-          ctx.arc(px, py, 2, 0, Math.PI * 2);
-          ctx.fillStyle = "#ffb86b";
-          ctx.fill();
-        }
+        const grad = ctx.createRadialGradient(px, py, 0, px, py, 9);
+        grad.addColorStop(0, "rgba(255, 184, 107, 0.95)");
+        grad.addColorStop(0.45, "rgba(255, 106, 26, 0.45)");
+        grad.addColorStop(1, "rgba(255, 106, 26, 0)");
+        ctx.beginPath();
+        ctx.arc(px, py, 9, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffb86b";
+        ctx.fill();
       }
 
-      // Draw nodes + soft ember halos
+      // Draw nodes + soft halos
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (n.hasHalo) {
-          const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 22);
-          halo.addColorStop(0, "rgba(255, 106, 26, 0.36)");
+          const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 20);
+          halo.addColorStop(0, "rgba(255, 106, 26, 0.38)");
           halo.addColorStop(0.5, "rgba(255, 106, 26, 0.1)");
           halo.addColorStop(1, "rgba(255, 106, 26, 0)");
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 22, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, 20, 0, Math.PI * 2);
           ctx.fillStyle = halo;
           ctx.fill();
         }
@@ -181,7 +192,7 @@ export default function HeroCanvas() {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = n.isEmber
-          ? "rgba(255, 138, 70, 0.9)"
+          ? "rgba(255, 138, 70, 0.92)"
           : "rgba(244, 244, 245, 0.55)";
         ctx.fill();
       }
