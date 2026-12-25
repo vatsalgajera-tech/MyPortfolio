@@ -8,13 +8,13 @@ export default function HeroCanvas() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     let animId;
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
     const onResize = () => {
       if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     };
     window.addEventListener("resize", onResize);
 
@@ -76,7 +76,7 @@ export default function HeroCanvas() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(120%_90%_at_70%_35%,#000_30%,transparent_80%)]"
+      className="pointer-events-none fixed inset-0 z-0 opacity-75"
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="h-full w-full" />

@@ -276,6 +276,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-bg text-fg selection:bg-ember selection:text-white">
+      <HeroCanvas />
       <CustomCursor />
       {/* Top Scroll Progress Bar */}
       <div
@@ -288,10 +289,9 @@ export default function App() {
       <CommandPalette />
       <InteractiveTerminal />
 
-      <main id="top" className="flex-1">
+      <main id="top" className="relative z-10 flex-1">
         {/* HERO */}
         <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
-          <HeroCanvas />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-bg to-transparent"
