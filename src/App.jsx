@@ -573,8 +573,8 @@ export default function App() {
                       >
                         <span
                           className={`absolute left-0 top-[15px] h-[11px] w-[11px] rounded-full border-2 bg-surface transition-colors ${activeExpIdx === idx
-                              ? "border-ember"
-                              : "border-line-strong"
+                            ? "border-ember"
+                            : "border-line-strong"
                             }`}
                         />
                         <div className="flex-1">
@@ -1212,8 +1212,8 @@ export default function App() {
                     type="button"
                     onClick={() => setCredsTab("certs")}
                     className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${credsTab === "certs"
-                        ? "bg-ember text-white"
-                        : "border border-line text-muted hover:text-fg"
+                      ? "bg-ember text-white"
+                      : "border border-line text-muted hover:text-fg"
                       }`}
                   >
                     Certifications ({certifications.length})
@@ -1222,8 +1222,8 @@ export default function App() {
                     type="button"
                     onClick={() => setCredsTab("badges")}
                     className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${credsTab === "badges"
-                        ? "bg-ember text-white"
-                        : "border border-line text-muted hover:text-fg"
+                      ? "bg-ember text-white"
+                      : "border border-line text-muted hover:text-fg"
                       }`}
                   >
                     Badges ({badges.length})
