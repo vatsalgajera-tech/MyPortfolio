@@ -1065,7 +1065,7 @@ export default function App() {
         {/* 07 — CONTACT */}
         <section
           id="contact"
-          className="section-line relative overflow-hidden py-24 md:py-36"
+          className="section-line relative overflow-hidden pt-20 pb-12 md:pt-28 md:pb-14"
         >
           <div
             aria-hidden="true"
@@ -1129,7 +1129,7 @@ export default function App() {
               </a>
             </div>
 
-            <dl className="mt-20 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+            <dl className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted">
                   Email
