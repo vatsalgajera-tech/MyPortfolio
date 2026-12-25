@@ -476,9 +476,9 @@ export default function App() {
               <div className="lg:col-span-5">
                 <div className="lg:sticky lg:top-28 rounded-2xl border border-line bg-surface">
                   <div className="flex items-center gap-2 border-b border-line px-5 py-3">
-                    <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
                     <span className="ml-3 font-mono text-[11px] text-muted">
                       whoami.yaml
                     </span>
@@ -1065,7 +1065,7 @@ export default function App() {
         {/* 07 — CONTACT */}
         <section
           id="contact"
-          className="section-line relative overflow-hidden pt-20 pb-12 md:pt-28 md:pb-14"
+          className="section-line relative overflow-hidden py-28 md:py-40"
         >
           <div
             aria-hidden="true"
@@ -1129,7 +1129,7 @@ export default function App() {
               </a>
             </div>
 
-            <dl className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+            <dl className="mt-20 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted">
                   Email
