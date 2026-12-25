@@ -818,7 +818,7 @@ export default function App() {
                       <div className="dot-grid relative flex min-w-0 items-center border-t border-line p-6 md:border-l md:border-t-0 md:p-8 lg:p-10">
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(59,130,246,0.1),transparent)]"
+                          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(16,185,129,0.1),transparent)]"
                         />
                         <div className="relative w-full overflow-x-auto md:overflow-visible">
                           <div className="aspect-[16/10] min-w-[300px] sm:min-w-[400px] md:min-w-0">

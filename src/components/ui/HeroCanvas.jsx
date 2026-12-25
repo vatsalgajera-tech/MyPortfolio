@@ -102,7 +102,7 @@ export default function HeroCanvas() {
             ctx.lineTo(b.x, b.y);
             ctx.strokeStyle =
               a.isEmber || b.isEmber
-                ? `rgba(59, 130, 246, ${alpha * 0.34})`
+                ? `rgba(16, 185, 129, ${alpha * 0.34})`
                 : `rgba(244, 244, 245, ${alpha * 0.14})`;
             ctx.lineWidth = 0.9;
             ctx.stroke();
@@ -121,7 +121,7 @@ export default function HeroCanvas() {
             ctx.beginPath();
             ctx.moveTo(mouse.x, mouse.y);
             ctx.lineTo(n.x, n.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha * 0.72})`;
+            ctx.strokeStyle = `rgba(16, 185, 129, ${alpha * 0.72})`;
             ctx.lineWidth = 1.05;
             ctx.stroke();
           }
@@ -149,9 +149,9 @@ export default function HeroCanvas() {
           const py = a.y + (b.y - a.y) * pulse.t;
 
           const grad = ctx.createRadialGradient(px, py, 0, px, py, 10);
-          grad.addColorStop(0, "rgba(147, 197, 253, 0.95)");
-          grad.addColorStop(0.4, "rgba(59, 130, 246, 0.45)");
-          grad.addColorStop(1, "rgba(59, 130, 246, 0)");
+          grad.addColorStop(0, "rgba(110, 231, 183, 0.95)");
+          grad.addColorStop(0.4, "rgba(16, 185, 129, 0.45)");
+          grad.addColorStop(1, "rgba(16, 185, 129, 0)");
           ctx.beginPath();
           ctx.arc(px, py, 10, 0, Math.PI * 2);
           ctx.fillStyle = grad;
@@ -159,7 +159,7 @@ export default function HeroCanvas() {
 
           ctx.beginPath();
           ctx.arc(px, py, 2, 0, Math.PI * 2);
-          ctx.fillStyle = "#93c5fd";
+          ctx.fillStyle = "#6ee7b7";
           ctx.fill();
         }
       }
@@ -169,9 +169,9 @@ export default function HeroCanvas() {
         const n = nodes[i];
         if (n.hasHalo) {
           const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 22);
-          halo.addColorStop(0, "rgba(59, 130, 246, 0.4)");
-          halo.addColorStop(0.5, "rgba(59, 130, 246, 0.12)");
-          halo.addColorStop(1, "rgba(59, 130, 246, 0)");
+          halo.addColorStop(0, "rgba(16, 185, 129, 0.4)");
+          halo.addColorStop(0.5, "rgba(16, 185, 129, 0.12)");
+          halo.addColorStop(1, "rgba(16, 185, 129, 0)");
           ctx.beginPath();
           ctx.arc(n.x, n.y, 22, 0, Math.PI * 2);
           ctx.fillStyle = halo;
@@ -181,7 +181,7 @@ export default function HeroCanvas() {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = n.isEmber
-          ? "rgba(96, 165, 250, 0.92)"
+          ? "rgba(52, 211, 153, 0.92)"
           : "rgba(244, 244, 245, 0.55)";
         ctx.fill();
       }
