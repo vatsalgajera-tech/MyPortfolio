@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export default function ProjectVisual({ title }) {
   if (title === "PolicyKart") {
     return (
@@ -154,7 +156,10 @@ export default function ProjectVisual({ title }) {
   }
 
   if (title === "Sales Analysis Dashboard") {
-    const bars = [34, 52, 44, 68, 59, 82, 74, 91, 66, 88, 95, 79];
+    const bars = [
+      28, 18, 24, 78, 36, 40, 22, 34, 84, 54, 26, 20,
+      52, 26, 68, 16, 42, 58, 20, 70, 22, 76, 48, 56,
+    ];
     return (
       <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-surface/90 text-[11px] shadow-2xl">
         <div className="flex items-center gap-2 border-b border-line px-3 py-2">
@@ -175,14 +180,27 @@ export default function ProjectVisual({ title }) {
                 58K+ internet sales records modeled with DAX measures
               </p>
             </div>
-            <div className="flex flex-1 items-end gap-1.5 rounded-lg border border-line p-3">
-              {bars.map((h, i) => (
-                <span
-                  key={i}
-                  className="w-full rounded-sm bg-ember/80"
-                  style={{ height: `${h}%` }}
-                />
-              ))}
+            <div className="flex flex-1 items-end gap-[3px] rounded-lg border border-line p-3">
+              {bars.map((h, i) => {
+                const minH = Math.max(12, Math.round(h * 0.45));
+                const maxH = Math.min(92, Math.round(h * 1.15));
+                return (
+                  <motion.span
+                    key={i}
+                    className="w-full rounded-sm bg-[#ff6a1a]/85"
+                    initial={{ height: `${h}%` }}
+                    animate={{
+                      height: [`${h}%`, `${maxH}%`, `${minH}%`, `${h}%`],
+                    }}
+                    transition={{
+                      duration: 2.2 + (i % 5) * 0.35,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: (i % 7) * 0.14,
+                    }}
+                  />
+                );
+              })}
             </div>
           </div>
           <div className="col-span-2 flex flex-col gap-3">
@@ -190,11 +208,11 @@ export default function ProjectVisual({ title }) {
               <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-ember-2">
                 Records
               </div>
-              <div className="mt-1 text-2xl font-medium tracking-tight text-fg">
-                58,000<span className="text-ember-2">+</span>
+              <div className="mt-1 text-3xl font-medium tracking-tight text-fg">
+                58K<span className="text-ember-2">+</span>
               </div>
             </div>
-            <div className="flex flex-1 flex-col justify-center gap-2.5 rounded-lg border border-line p-3 font-mono text-[10px]">
+            <div className="flex flex-1 flex-col justify-center gap-3 rounded-lg border border-line p-3 font-mono text-[10px]">
               <div className="flex items-center justify-between text-muted">
                 <span>Model</span>
                 <span className="text-fg">Star Schema</span>
