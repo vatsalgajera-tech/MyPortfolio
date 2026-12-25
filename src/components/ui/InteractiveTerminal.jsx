@@ -9,7 +9,7 @@ const commands = {
   experience:
     "1. Data Science Intern @ Zidio Development (Remote, 2 months) — Python, Pandas, NumPy, ML.\n2. Python Dev Intern @ Infotact Solutions (Remote, 2 months) — Django, MySQL, REST APIs.\n3. Web Dev Intern @ Creative Insight IT Academy (On-site, 1 month) — HTML, CSS, JS, Tailwind, MySQL.",
   projects:
-    "1. COVID-19 Analytics Dashboard (Python, Pandas, Seaborn)\n2. Parking Management System (Console-Based Java)\n3. VendorBridge AI — AI-Powered Procurement ERP (MERN, Odoo x KSV Hackathon)\n4. Nexus University — Academic Platform (MERN, live: nexusuniversity.vercel.app)\n5. Shree Vastra — E-Commerce (MERN, Razorpay)",
+    "1. PolicyKart — InsurTech Sales & Management Platform (Next.js, PostgreSQL, RBAC)\n2. VendorBridge AI — AI-Powered Procurement ERP (MERN, Odoo x KSV Hackathon)\n3. Sales Analysis Dashboard (T-SQL, Power BI, Python — 58K+ records)\n4. Ride Fare & Time Delay Prediction (Python, Scikit-Learn, Regression & Classification)\n5. Smile Face Classification (TensorFlow, Keras, CNN, Computer Vision)\n6. Nexus University — Academic Platform (MERN, live: nexusuniversity.vercel.app)",
   skills:
     "Languages: Python, SQL, Java, JavaScript, HTML5, CSS3\nData Science: NumPy, Pandas, Matplotlib, Seaborn, Scikit-Learn, TensorFlow, OpenCV\nBI: Power BI, Tableau\nBackend: FastAPI, Node.js, Express.js\nFrontend: React, Tailwind CSS, Vite\nDatabases: PostgreSQL, MySQL, MongoDB\nTools: Git, GitHub, Postman, Jupyter Notebook, VS Code\nCloud: Azure, Vercel",
   achievements:

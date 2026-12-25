@@ -125,30 +125,20 @@ export const education = [
 
 export const projects = [
   {
-    title: "Sales Analysis Dashboard",
-    subtitle: "Data Analysis & Visualization Project · SQL + Power BI + Python",
+    title: "PolicyKart",
+    subtitle: "InsurTech Sales & Management Platform · Next.js + PostgreSQL",
     description:
-      "Sales Analysis Dashboard built with SQL (AdventureWorks DW 2019) and Power BI — star schema data model, DAX measures, and Python-based .pbix generator across 58K+ internet sales records.",
-    tech: ["Python", "Pandas", "NumPy", "Power BI", "Dashboard", "SQL"],
-    links: {
-      source: "https://github.com/vatsalgajera-tech/Sales-Analysis-Dashboard",
-    },
-  },
-  {
-    title: "COVID-19 Analytics Dashboard",
-    subtitle: "Data Analysis & Visualization Project · Python",
-    description:
-      "Performed end-to-end COVID-19 data analysis including data cleaning, EDA, statistical insights, trend analysis, and visualization using Python and Pandas.",
+      "Agent-centric insurance sales and management platform (Life, Vehicle, Health) featuring Admin, Agent, and Customer portals, eligibility-filtered policy links, database document verification, claims processing, and commission tracking.",
     tech: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Matplotlib",
-      "Seaborn",
-      "Jupyter Notebook",
+      "Next.js",
+      "React.js",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "JWT",
+      "RBAC",
     ],
     links: {
-      source: "https://github.com/vatsalgajera-tech/COVID-19-Data-Analytics",
+      source: "https://github.com/vatsalgajera-tech/PolicyKart",
     },
   },
   {
@@ -167,6 +157,51 @@ export const projects = [
     ],
     links: {
       source: "https://github.com/vatsalgajera-tech/VendorBridge-AI",
+    },
+  },
+  {
+    title: "Sales Analysis Dashboard",
+    subtitle: "Data Analysis & Visualization Project · SQL + Power BI + Python",
+    description:
+      "Sales Analysis Dashboard built with SQL (AdventureWorks DW 2019) and Power BI — star schema data model, DAX measures, and Python-based .pbix generator across 58K+ internet sales records.",
+    tech: ["Python", "Pandas", "NumPy", "Power BI", "Dashboard", "SQL"],
+    links: {
+      source: "https://github.com/vatsalgajera-tech/Sales-Analysis-Dashboard",
+    },
+  },
+  {
+    title: "Ride Fare & Time Delay Prediction",
+    subtitle: "Predictive Machine Learning Project · Python + Scikit-Learn",
+    description:
+      "End-to-end machine learning project predicting ride fare, estimated travel time, and delay risk using regression and classification models with exploratory data analysis.",
+    tech: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Scikit-Learn",
+      "Jupyter Notebook",
+    ],
+    links: {
+      source:
+        "https://github.com/vatsalgajera-tech/Ride-Fare-Time-Delay-Prediction",
+    },
+  },
+  {
+    title: "Smile Face Classification",
+    subtitle: "Deep Learning & Computer Vision · TensorFlow + Keras",
+    description:
+      "Deep learning image classification project using Convolutional Neural Networks (CNNs) to detect and classify facial images into Smile and Non-Smile categories.",
+    tech: [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "CNN",
+      "Computer Vision",
+      "Jupyter Notebook",
+    ],
+    links: {
+      source: "https://github.com/vatsalgajera-tech/Smile-Face-Classification",
     },
   },
   {

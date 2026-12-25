@@ -17,7 +17,7 @@ export default function CommandPalette() {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
 
-  const filteredCommands = commands.filter(cmd => 
+  const filteredCommands = commands.filter(cmd =>
     cmd.label.toLowerCase().includes(query.toLowerCase())
   )
 
@@ -108,11 +108,10 @@ export default function CommandPalette() {
                       key={cmd.id}
                       onClick={() => onSelect(cmd)}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors ${
-                        selectedIndex === idx 
-                        ? 'bg-[color:var(--accent-soft)] text-[color:var(--txt)]' 
-                        : 'text-[color:var(--muted)] hover:bg-[color:var(--accent-soft)] hover:text-[color:var(--txt)]'
-                      }`}
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors ${selectedIndex === idx
+                          ? 'bg-[color:var(--accent-soft)] text-[color:var(--txt)]'
+                          : 'text-[color:var(--muted)] hover:bg-[color:var(--accent-soft)] hover:text-[color:var(--txt)]'
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         <cmd.icon size={16} />
