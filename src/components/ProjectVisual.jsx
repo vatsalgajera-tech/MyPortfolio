@@ -226,7 +226,7 @@ export default function ProjectVisual({ title }) {
         { t: "Analytics", s: "spend insights" },
       ],
     },
-    "Ride Fare & Time Delay Prediction": {
+    "Ride Fare & Delay Prediction": {
       tag: "SCIKIT-LEARN · REGRESSION · CLASSIFICATION",
       left: { t: "Trip Features", s: "distance · traffic" },
       mid: { t: "ML Pipeline", s: "feature scaling" },
@@ -246,13 +246,13 @@ export default function ProjectVisual({ title }) {
         { t: "Confidence", s: "softmax score" },
       ],
     },
-    "COVID-19 Analytics Dashboard": {
+    "COVID-19 Data Analytics": {
       tag: "PYTHON · PANDAS · SEABORN · EDA",
-      left: { t: "Raw CSV", s: "case records" },
+      left: { t: "Global CSV", s: "worldwide cases" },
       mid: { t: "EDA Pipeline", s: "cleaning & stats" },
       right: [
-        { t: "Trends", s: "time-series" },
-        { t: "State Split", s: "regional impact" },
+        { t: "Global Trends", s: "time-series" },
+        { t: "Country Split", s: "regional impact" },
         { t: "Charts", s: "matplotlib / seaborn" },
       ],
     },

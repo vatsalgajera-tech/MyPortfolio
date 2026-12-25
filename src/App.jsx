@@ -39,14 +39,14 @@ const inlineCliCommands = {
   experience:
     "1. Data Analyst Intern @ Medkart Pharmacy (Dec 2026–Present, Ahmedabad)\n2. Data Science Intern @ Zidio Development (2025, 2 mos)\n3. Python Dev Intern @ Infotact Solutions (2025, 2 mos)\n4. Web Dev Intern @ Creative Insight IT Academy (2024, 1 mo)",
   projects:
-    "01 PolicyKart (Next.js, PostgreSQL)\n02 Sales Analysis Dashboard (T-SQL, Power BI, Python)\n03 Ride Fare & Time Delay Prediction (Scikit-Learn)\n04 Smile Face Classification (TensorFlow, Keras, CNN)\n05 VendorBridge AI (MERN, AI Scoring)\n06 COVID-19 Analytics Dashboard (Python, Pandas, Seaborn)",
+    "01 PolicyKart (Next.js, PostgreSQL)\n02 VendorBridge AI (MERN, AI Scoring)\n03 Sales Analysis Dashboard (T-SQL, Power BI, Python)\n04 Ride Fare & Delay Prediction (Scikit-Learn)\n05 Smile Face Classification (TensorFlow, Keras, CNN)\n06 COVID-19 Data Analytics (Python, Pandas, Seaborn)",
   skills:
-    "Languages: Python, SQL, Java, JavaScript\nData/ML: Pandas, NumPy, Scikit-Learn, TensorFlow, Power BI\nWeb: Next.js, React, Node.js, Express, FastAPI, Tailwind\nDB: PostgreSQL, MySQL, MongoDB",
+    "Languages: SQL, Python, Java, JavaScript\nData/ML: Pandas, NumPy, Scikit-Learn, TensorFlow, Keras, Power BI\nWeb: Next.js, React, Node.js, Express, FastAPI, Tailwind\nDB: PostgreSQL, MySQL, MongoDB",
   contact: `Email: ${personalInfo.email} | GitHub: github.com/vatsalgajera-tech | LinkedIn: linkedin.com/in/vatsalgajera`,
   sudo: "vatsal is not in the sudoers file. This incident will be reported. 😄",
 };
 
-function SectionHeader({ num, label, title, italic }) {
+function SectionHeader({ num, label, title, italic, subtitle }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -62,10 +62,17 @@ function SectionHeader({ num, label, title, italic }) {
       </div>
       <h2 className="text-balance text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-fg sm:text-5xl md:text-6xl lg:text-7xl">
         {title}{" "}
-        <span className="font-serif italic font-normal text-ember-2">
-          {italic}
-        </span>
+        {italic && (
+          <span className="font-serif italic font-normal text-ember-2">
+            {italic}
+          </span>
+        )}
       </h2>
+      {subtitle && (
+        <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted md:text-lg">
+          {subtitle}
+        </p>
+      )}
     </motion.div>
   );
 }
@@ -164,7 +171,7 @@ export default function App() {
     {
       num: "01",
       title: "Data Science & AI",
-      subtitle: "Models that learn, not just report.",
+      subtitle: "Analysis, modelling and computer vision",
       items: [
         "Data Science",
         "Machine Learning",
@@ -185,7 +192,7 @@ export default function App() {
     {
       num: "02",
       title: "Analytics & BI",
-      subtitle: "Turning raw rows into clarity.",
+      subtitle: "Querying, reporting and dashboards",
       items: [
         "Data Analysis",
         "Data Cleaning",
@@ -204,13 +211,12 @@ export default function App() {
     {
       num: "03",
       title: "Full-Stack & Backend",
-      subtitle: "APIs and interfaces built to ship.",
+      subtitle: "Web interfaces, APIs and databases",
       items: [
         "React.js",
         "Next.js",
         "Node.js",
         "Express.js",
-        "Django",
         "FastAPI",
         "Tailwind CSS",
         "JWT Authentication",
@@ -220,8 +226,8 @@ export default function App() {
     },
     {
       num: "04",
-      title: "Languages, CS & Tooling",
-      subtitle: "Foundations, DSA, and delivery.",
+      title: "Languages & Tools",
+      subtitle: "Programming and development workflow",
       items: [
         "SQL",
         "Python",
@@ -299,7 +305,7 @@ export default function App() {
             <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
               <p className="max-w-xl text-balance text-lg leading-relaxed text-muted md:text-xl lg:col-span-7">
                 I analyze data with SQL, Python and Power BI, build machine
-                learning models, and turn ideas into full-stack web apps.
+                learning models and develop full-stack web applications.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
@@ -385,26 +391,30 @@ export default function App() {
             <SectionHeader
               num="01"
               label="About"
-              title="Building software that scales,"
-              italic="analyzing data that matters."
+              title="Turning data into decisions"
+              italic="and ideas into applications."
             />
 
             <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-7">
                 <p className="text-balance text-2xl font-medium leading-[1.3] tracking-[-0.02em] text-fg md:text-3xl">
-                  {personalInfo.bio[0]}
+                  I&apos;m an MCA student at Dharmsinh Desai University and a
+                  Data Analyst Intern at Medkart Pharmacy.
                 </p>
                 <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-                  {personalInfo.bio[1]}
+                  My work spans data analysis, machine learning and full-stack
+                  development, with projects in sales analytics, insurance
+                  management, procurement and image classification. I&apos;m
+                  interested in data analytics, data science and AI/ML
+                  opportunities.
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-2.5">
                   {[
-                    "Data-driven decisions",
-                    "Clean SQL & Python",
-                    "End-to-end ML",
-                    "Scalable full-stack",
-                    "Always shipping",
+                    "SQL & Python",
+                    "Power BI",
+                    "Machine Learning",
+                    "Full-Stack Development",
                   ].map((pill) => (
                     <span
                       key={pill}
@@ -479,8 +489,9 @@ export default function App() {
             <SectionHeader
               num="02"
               label="Experience"
-              title="From web basics"
-              italic="to business data."
+              title="Four internships across data,"
+              italic="Python and web."
+              subtitle="From building web pages to working with pharmacy business data."
             />
 
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -668,8 +679,8 @@ export default function App() {
             <SectionHeader
               num="03"
               label="Selected work"
-              title="Systems & models"
-              italic="I've shipped."
+              title="Selected"
+              italic="projects"
             />
 
             <div>
@@ -687,9 +698,9 @@ export default function App() {
                           <span className="text-ember">
                             {String(i + 1).padStart(2, "0")}
                           </span>
-                          <span>
-                            {proj.links?.live ? "Live Product" : "Featured"}
-                          </span>
+                          {i < 3 && (
+                            <span className="text-ember-2">Featured</span>
+                          )}
                         </div>
 
                         <h3 className="mt-7 text-balance text-3xl font-medium tracking-[-0.03em] md:text-4xl lg:text-5xl">
@@ -701,15 +712,6 @@ export default function App() {
                         <p className="mt-6 max-w-prose leading-relaxed text-muted">
                           {proj.description}
                         </p>
-
-                        {proj.impact && (
-                          <p className="mt-5 flex items-start gap-3 text-[15px]">
-                            <span className="mt-1 shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                              Impact
-                            </span>
-                            <span className="text-fg">{proj.impact}</span>
-                          </p>
-                        )}
 
                         <div className="mt-auto pt-8">
                           <ul className="flex flex-wrap gap-2">
@@ -773,8 +775,8 @@ export default function App() {
             <SectionHeader
               num="04"
               label="Stack"
-              title="Tools I reach for,"
-              italic="and why."
+              title="Technical"
+              italic="skills"
             />
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -833,19 +835,25 @@ export default function App() {
                     Education
                   </span>
                   <span className="font-mono text-[11px] text-muted">
-                    2025 – 2027
+                    2019 – 2027
                   </span>
                 </div>
                 <div className="mt-5 space-y-4">
-                  {education.slice(0, 2).map((ed) => (
-                    <div key={ed.institution}>
-                      <h3 className="text-base font-medium leading-snug">
+                  {education.map((ed) => (
+                    <div key={`${ed.degree}-${ed.period}`}>
+                      <h3 className="text-sm font-medium leading-snug text-fg">
                         {ed.degree}
                       </h3>
-                      <p className="text-sm text-muted">{ed.institution}</p>
+                      <p className="text-xs text-muted">{ed.institution}</p>
                       <p className="font-mono text-[11px] text-ember-2 mt-0.5">
                         {ed.period} · {ed.score}
+                        {ed.pr ? ` (${ed.pr})` : ""}
                       </p>
+                      {ed.highlight && (
+                        <p className="font-mono text-[10px] text-dim mt-0.5">
+                          {ed.highlight}
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -997,16 +1005,15 @@ export default function App() {
             </div>
 
             <h2 className="mt-8 text-[clamp(2.75rem,8.5vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.045em]">
-              Open to new
-              <br />
+              Let&apos;s{" "}
               <span className="font-serif italic font-normal text-ember-2">
-                opportunities.
+                connect.
               </span>
             </h2>
 
             <p className="mt-8 max-w-xl text-balance text-lg leading-relaxed text-muted">
-              Open to conversations about data analytics, machine learning, and
-              full-stack engineering.
+              I&apos;m open to conversations about data analytics, machine
+              learning and full-stack development.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">

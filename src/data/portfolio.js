@@ -137,9 +137,8 @@ export const projects = [
   {
     title: "PolicyKart",
     subtitle: "InsurTech Sales & Management Platform · Next.js + PostgreSQL",
-    impact: "One platform connecting admins, agents and customers",
     description:
-      "Agent-centric insurance sales and management platform (Life, Vehicle, Health) featuring Admin, Agent, and Customer portals, eligibility-filtered policy links, database document verification, claims processing, and commission tracking.",
+      "An insurance platform for Life, Vehicle and Health policies, with Admin, Agent and Customer portals, role-based access and eligibility-filtered policy links.",
     tech: [
       "Next.js",
       "React.js",
@@ -153,22 +152,38 @@ export const projects = [
     },
   },
   {
+    title: "VendorBridge AI",
+    subtitle: "AI-Powered Procurement ERP · MERN Stack · Odoo x KSV Hackathon",
+    description:
+      "A procurement ERP covering RFQs, quotation comparison, approvals, purchase orders, invoices and analytics.",
+    tech: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+      "Redux",
+      "AI Scoring",
+    ],
+    links: {
+      source: "https://github.com/vatsalgajera-tech/VendorBridge-AI",
+    },
+  },
+  {
     title: "Sales Analysis Dashboard",
     subtitle: "Data Analysis & Visualization Project · SQL + Power BI + Python",
-    impact: "Turns 58K+ sales records into business KPIs",
     description:
-      "Sales Analysis Dashboard built with SQL (AdventureWorks DW 2019) and Power BI — star schema data model, DAX measures, and Python-based .pbix generator across 58K+ internet sales records.",
+      "Analysis of 58K+ AdventureWorks sales records using a star schema, DAX measures and Power BI dashboards.",
     tech: ["Python", "Pandas", "NumPy", "Power BI", "Dashboard", "SQL"],
     links: {
       source: "https://github.com/vatsalgajera-tech/Sales-Analysis-Dashboard",
     },
   },
   {
-    title: "Ride Fare & Time Delay Prediction",
+    title: "Ride Fare & Delay Prediction",
     subtitle: "Predictive Machine Learning Project · Python + Scikit-Learn",
-    impact: "Estimates fare, travel time and delay risk",
     description:
-      "End-to-end machine learning project predicting ride fare, estimated travel time, and delay risk using regression and classification models with exploratory data analysis.",
+      "Machine learning models that estimate fare and travel time and classify delay risk.",
     tech: [
       "Python",
       "Pandas",
@@ -185,9 +200,8 @@ export const projects = [
   {
     title: "Smile Face Classification",
     subtitle: "Deep Learning & Computer Vision · TensorFlow + Keras",
-    impact: "Classifies faces as smiling or not",
     description:
-      "Deep learning image classification project using Convolutional Neural Networks (CNNs) to detect and classify facial images into Smile and Non-Smile categories.",
+      "A CNN built with TensorFlow and Keras to classify faces as smiling or non-smiling.",
     tech: [
       "Python",
       "TensorFlow",
@@ -201,30 +215,10 @@ export const projects = [
     },
   },
   {
-    title: "VendorBridge AI",
-    subtitle: "AI-Powered Procurement ERP · MERN Stack · Odoo x KSV Hackathon",
-    impact: "Brings procurement from RFQ to invoice into one place",
-    description:
-      "AI-powered procurement ERP with vendor management, RFQ workflows, quotation evaluation, intelligent vendor recommendations, purchase orders, invoices, and analytics dashboards.",
-    tech: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "JWT",
-      "Redux",
-      "AI Scoring",
-    ],
-    links: {
-      source: "https://github.com/vatsalgajera-tech/VendorBridge-AI",
-    },
-  },
-  {
-    title: "COVID-19 Analytics Dashboard",
+    title: "COVID-19 Data Analytics",
     subtitle: "Data Analysis & Visualization Project · Python + Pandas",
-    impact: "Uncovers pandemic trends and state-level insights through EDA",
     description:
-      "Performed end-to-end COVID-19 data analysis including data cleaning, exploratory data analysis (EDA), statistical insights, trend analysis, and visualization using Python and Pandas.",
+      "Data cleaning, exploratory analysis and visualization of pandemic trends using Python.",
     tech: [
       "Python",
       "Pandas",
