@@ -39,7 +39,7 @@ const inlineCliCommands = {
   experience:
     "1. Data Analyst Intern @ Medkart Pharmacy (Dec 2026–Present, Ahmedabad)\n2. Data Science Intern @ Zidio Development (2025, 2 mos)\n3. Python Dev Intern @ Infotact Solutions (2025, 2 mos)\n4. Web Dev Intern @ Creative Insight IT Academy (2024, 1 mo)",
   projects:
-    "01 PolicyKart (Next.js, PostgreSQL)\n02 VendorBridge AI (MERN, AI Scoring)\n03 Sales Analysis Dashboard (T-SQL, Power BI, Python)\n04 Ride Fare & Delay Prediction (Scikit-Learn)\n05 Smile Face Classification (TensorFlow, Keras, CNN)\n06 COVID-19 Data Analytics (Python, Pandas, Seaborn)",
+    "01 PolicyKart (Next.js, PostgreSQL)\n02 VendorBridge AI (MERN, AI Scoring)\n03 Sales Analysis Dashboard (SQL, Power BI, Python)\n04 Ride Fare & Delay Prediction (Scikit-Learn)\n05 Smile Face Classification (TensorFlow, Keras, CNN)\n06 COVID-19 Data Analytics (Python, Pandas, Seaborn)",
   skills:
     "Languages: SQL, Python, Java, JavaScript\nData/ML: Pandas, NumPy, Scikit-Learn, TensorFlow, Keras, Power BI\nWeb: Next.js, React, Node.js, Express, FastAPI, Tailwind\nDB: PostgreSQL, MySQL, MongoDB",
   contact: `Email: ${personalInfo.email} | GitHub: github.com/vatsalgajera-tech | LinkedIn: linkedin.com/in/vatsalgajera`,
@@ -254,7 +254,6 @@ export default function App() {
         "Statistics",
         "Power BI",
         "DAX",
-        "T-SQL",
         "Microsoft Excel",
         "Tableau",
         "MySQL",
@@ -358,8 +357,9 @@ export default function App() {
             {/* Pitch + CTAs */}
             <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
               <p className="max-w-xl text-balance text-lg leading-relaxed text-muted md:text-xl lg:col-span-7">
-                I analyze data with SQL, Python and Power BI, build machine
-                learning models and develop full-stack web applications.
+                I turn business data into clear reports and predictions using
+                SQL, Python and Power BI. I also build the web apps that put
+                them to work.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
@@ -445,34 +445,31 @@ export default function App() {
             <SectionHeader
               num="01"
               label="About"
-              title="Turning data into decisions"
-              italic="and ideas into applications."
+              title="From raw data"
+              italic="to useful decisions."
             />
 
             <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-7">
                 <p className="text-balance text-xl font-normal leading-[1.5] tracking-[-0.015em] text-fg md:text-2xl">
-                  Currently an MCA candidate at Dharmsinh Desai University and a
-                  Data Analyst Intern at Medkart Pharmacy, where I use SQL and
-                  Python to turn retail pharmacy data into clear operational
-                  insights.
+                  I&apos;m a Data Analyst Intern at Medkart Pharmacy and an MCA
+                  student at Dharmsinh Desai University (2025–2027).
                 </p>
                 <p className="mt-6 max-w-2xl text-base leading-[1.75] text-muted md:text-[17px]">
-                  Across data analytics, predictive modeling, and full-stack
-                  architecture, I engineer systems that turn complex operational
-                  data into measurable decisions — from star-schema Power BI
-                  pipelines and multi-target ML models to CNN-based vision
-                  classifiers and role-based web platforms. I&apos;m actively
-                  seeking high-impact roles in Data Analytics, Data Science, and
-                  AI/ML Engineering.
+                  At work, I use SQL, Python and Excel to clean, check and
+                  summarize pharmacy business data. In my projects, I have built
+                  a Power BI sales dashboard, machine learning models for ride
+                  fare and delay, a CNN image classifier and role-based web
+                  platforms. I&apos;m open to Data Analyst, Data Science and
+                  AI/ML roles.
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-2.5">
                   {[
-                    "Analytical SQL & Python",
-                    "BI & Dimensional Modeling",
-                    "Predictive ML & Deep Learning",
-                    "Full-Stack Architecture",
+                    "SQL & Python Analysis",
+                    "Power BI & Data Modeling",
+                    "Machine Learning & Deep Learning",
+                    "Full-Stack Development",
                   ].map((pill) => (
                     <span
                       key={pill}
@@ -516,7 +513,7 @@ export default function App() {
                     <div className="grid grid-cols-[100px_1fr] gap-3">
                       <dt className="text-ember-2">focus:</dt>
                       <dd className="text-fg/90">
-                        Data Analysis · ML · Next.js / MERN
+                        Data Analytics · Machine Learning · Full-Stack
                       </dd>
                     </div>
                     <div className="grid grid-cols-[100px_1fr] gap-3">
@@ -529,10 +526,7 @@ export default function App() {
                     </div>
                   </dl>
                   <div className="flex items-center justify-between border-t border-line px-5 py-3 font-mono text-[11px] text-muted">
-                    <span>
-                      <span className="text-emerald-400">✓</span> all checks
-                      passing
-                    </span>
+                    <span>Open to opportunities</span>
                     <span>4 internships</span>
                   </div>
                 </div>
@@ -562,8 +556,8 @@ export default function App() {
                       {getTotalExperienceLabel()}
                     </span>
                   </div>
-                  <h3 className="mt-3 text-2xl font-medium tracking-[-0.02em]">
-                    Industry Experience
+                  <h3 className="mt-3 text-xl font-medium tracking-[-0.02em]">
+                    6 months of internship experience
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     From web foundations and Python OOP to predictive ML and
@@ -910,7 +904,7 @@ export default function App() {
                   </span>
                 </div>
                 <div className="mt-5 space-y-4">
-                  {education.map((ed) => (
+                  {education.slice(0, 2).map((ed) => (
                     <div key={`${ed.degree}-${ed.period}`}>
                       <h3 className="text-sm font-medium leading-snug text-fg">
                         {ed.degree}
@@ -918,15 +912,13 @@ export default function App() {
                       <p className="text-xs text-muted">{ed.institution}</p>
                       <p className="font-mono text-[11px] text-ember-2 mt-0.5">
                         {ed.period} · {ed.score}
-                        {ed.pr ? ` (${ed.pr})` : ""}
                       </p>
-                      {ed.highlight && (
-                        <p className="font-mono text-[10px] text-dim mt-0.5">
-                          {ed.highlight}
-                        </p>
-                      )}
                     </div>
                   ))}
+                  <div className="border-t border-line pt-3 space-y-1.5 font-mono text-[11px] text-muted">
+                    <p>XII (Commerce) · 93.43% · 99.91 PR</p>
+                    <p>X (General) · 88.00% · 99.03 PR</p>
+                  </div>
                 </div>
               </div>
 
@@ -944,23 +936,24 @@ export default function App() {
                   Competitive Programming
                 </h3>
                 <ul className="mt-3 space-y-2 text-sm text-muted">
-                  {(achievements?.stats || []).map((s) => (
-                    <li
-                      key={s.label}
-                      className="flex items-center justify-between gap-2"
-                    >
-                      <span>{s.label}</span>
-                      <span className="font-mono text-xs text-ember-2">
-                        {s.value}
-                      </span>
-                    </li>
-                  ))}
-                  {achievements?.hackathon && (
-                    <li className="pt-1 font-mono text-[11px] text-dim">
-                      • {achievements.hackathon.event} (
-                      {achievements.hackathon.edition})
-                    </li>
-                  )}
+                  <li className="flex items-center justify-between gap-2">
+                    <span>Problems Solved</span>
+                    <span className="font-mono text-xs text-ember-2">1450+</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-2">
+                    <span>CodeChef</span>
+                    <span className="font-mono text-xs text-ember-2">
+                      1783 (3★)
+                    </span>
+                  </li>
+                  <li className="flex items-center justify-between gap-2">
+                    <span>LeetCode</span>
+                    <span className="font-mono text-xs text-ember-2">1460</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-2">
+                    <span>HackerRank (Python &amp; SQL)</span>
+                    <span className="font-mono text-xs text-ember-2">5★</span>
+                  </li>
                 </ul>
               </div>
 
@@ -979,25 +972,30 @@ export default function App() {
                   </span>
                 </div>
                 <h3 className="mt-5 text-lg font-medium">
-                  Featured Certifications
+                  Data &amp; AI Certifications
                 </h3>
                 <ul className="mt-3 space-y-1.5 text-xs text-muted">
-                  {certifications.slice(0, 6).map((c) => (
-                    <li key={`${c.authority}-${c.name}`}>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openDocument(c.name, c.authority, c.year, c.image)
-                        }
-                        className="flex w-full items-center justify-between gap-2 text-left transition-colors hover:text-fg"
-                      >
-                        <span className="truncate text-fg/85">{c.name}</span>
-                        <span className="shrink-0 font-mono text-[10px] text-ember-2">
-                          {c.authority}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
+                  {certifications
+                    .filter(
+                      (c) => c.authority === "IBM" || c.authority === "NASA"
+                    )
+                    .slice(0, 6)
+                    .map((c) => (
+                      <li key={`${c.authority}-${c.name}`}>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openDocument(c.name, c.authority, c.year, c.image)
+                          }
+                          className="flex w-full items-center justify-between gap-2 text-left transition-colors hover:text-fg"
+                        >
+                          <span className="truncate text-fg/85">{c.name}</span>
+                          <span className="shrink-0 font-mono text-[10px] text-ember-2">
+                            {c.authority}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
                 </ul>
                 <button
                   type="button"

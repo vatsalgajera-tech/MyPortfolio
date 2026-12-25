@@ -167,7 +167,7 @@ export default function ProjectVisual({ title }) {
           <span className="h-2 w-2 rounded-full bg-fg/20" />
           <span className="h-2 w-2 rounded-full bg-fg/20" />
           <span className="ml-2 flex-1 rounded-md bg-fg/[0.05] px-2 py-0.5 font-mono text-[10px] text-muted">
-            AdventureWorks DW 2019 · Power BI + T-SQL
+            AdventureWorks DW 2019 · Power BI + SQL
           </span>
         </div>
         <div className="grid flex-1 grid-cols-5 gap-3 p-3">
@@ -223,7 +223,7 @@ export default function ProjectVisual({ title }) {
               </div>
               <div className="flex items-center justify-between text-muted">
                 <span>Source</span>
-                <span className="text-ember-2">T-SQL + .pbix</span>
+                <span className="text-ember-2">SQL + .pbix</span>
               </div>
             </div>
           </div>
