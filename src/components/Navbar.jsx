@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Terminal, Menu, X } from "lucide-react";
+import { Terminal, Menu, X } from "lucide-react";
 
 const navSections = [
   { id: "about", label: "About", href: "#about" },
@@ -11,7 +11,7 @@ const navSections = [
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ isDark, toggle }) {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [istTime, setIstTime] = useState("");
   const [scrolled, setScrolled] = useState(false);
@@ -59,13 +59,19 @@ export default function Navbar({ isDark, toggle }) {
     window.dispatchEvent(new CustomEvent("open-terminal"));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[80]">
-      <div className="container-x flex h-[72px] items-center justify-between">
+    <header
+      className={`fixed inset-x-0 top-0 z-[80] transition-colors duration-300 ${
+        scrolled
+          ? "bg-bg/85 backdrop-blur-md border-b border-line/80"
+          : "bg-bg/40 backdrop-blur-sm border-b border-transparent"
+      }`}
+    >
+      <div className="container-x flex h-[72px] items-center justify-between gap-4">
         {/* Left: Monogram + Name + Live IST */}
         <a
           href="#top"
           aria-label="Back to top"
-          className="group flex items-center gap-3"
+          className="group flex shrink-0 items-center gap-3"
         >
           <span className="relative grid h-9 w-9 place-items-center rounded-full border border-line-strong bg-surface font-mono text-xs tracking-[0.1em] text-fg transition-colors duration-500 group-hover:border-ember group-hover:text-ember">
             VG
@@ -82,11 +88,7 @@ export default function Navbar({ isDark, toggle }) {
         {/* Center: Floating Pill Nav */}
         <nav
           aria-label="Primary"
-          className={`hidden items-center rounded-full border p-1 transition-all duration-500 md:flex ${
-            scrolled
-              ? "border-line bg-surface/85 backdrop-blur-md shadow-lg"
-              : "border-transparent bg-transparent"
-          }`}
+          className="hidden items-center rounded-full border border-line bg-surface/90 p-1 md:flex"
         >
           {navSections.map((section) => {
             const isActive = activeId === section.id;
@@ -94,12 +96,12 @@ export default function Navbar({ isDark, toggle }) {
               <a
                 key={section.id}
                 href={section.href}
-                className={`relative rounded-full px-3.5 py-2 text-[13px] tracking-[-0.01em] transition-colors duration-300 ${
+                className={`relative rounded-full px-3.5 py-1.5 text-[13px] tracking-[-0.01em] transition-colors duration-300 ${
                   isActive ? "text-fg" : "text-muted hover:text-fg"
                 }`}
               >
                 {isActive && (
-                  <span className="absolute inset-0 rounded-full bg-fg/[0.07]" />
+                  <span className="absolute inset-0 rounded-full bg-fg/[0.08]" />
                 )}
                 <span className="relative z-10">{section.label}</span>
                 {isActive && (
@@ -110,31 +112,22 @@ export default function Navbar({ isDark, toggle }) {
           })}
         </nav>
 
-        {/* Right: CLI + Theme + CTA + Mobile Menu */}
-        <div className="flex items-center gap-2">
+        {/* Right: CLI + Resume + CTA + Mobile Menu */}
+        <div className="flex shrink-0 items-center gap-3">
           <button
             onClick={openTerminal}
-            className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-ember/50 hover:text-fg sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-ember/50 hover:text-fg sm:inline-flex"
             title="Open Terminal"
           >
             <Terminal size={12} />
             CLI
           </button>
 
-          <button
-            onClick={toggle}
-            className="grid h-9 w-9 place-items-center rounded-full border border-line-strong text-muted transition-colors hover:border-fg/40 hover:text-fg"
-            aria-label="Toggle theme"
-            data-theme-toggle="true"
-          >
-            {isDark ? <Sun size={14} /> : <Moon size={14} />}
-          </button>
-
           <a
             href="/Vatsal_Gajera_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline hidden items-center gap-1 px-2 text-[13px] text-muted transition-colors hover:text-fg md:inline-flex"
+            className="link-underline hidden items-center gap-1 text-[13px] text-muted transition-colors hover:text-fg md:inline-flex"
           >
             Resume ↗
           </a>
@@ -149,7 +142,7 @@ export default function Navbar({ isDark, toggle }) {
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-full border border-line-strong text-fg md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full border border-line-strong bg-surface text-fg md:hidden"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -166,7 +159,7 @@ export default function Navbar({ isDark, toggle }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="container-x md:hidden"
+            className="container-x pb-4 md:hidden"
           >
             <div className="mt-2 rounded-2xl border border-line bg-surface/95 p-4 backdrop-blur-md shadow-2xl">
               <div className="grid grid-cols-2 gap-2">
@@ -181,16 +174,27 @@ export default function Navbar({ isDark, toggle }) {
                   </a>
                 ))}
               </div>
-              <button
-                onClick={() => {
-                  openTerminal();
-                  setMenuOpen(false);
-                }}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-bg/60 py-2.5 font-mono text-xs text-muted hover:text-fg"
-              >
-                <Terminal size={13} />
-                Open Terminal
-              </button>
+              <div className="mt-3 flex gap-2">
+                <button
+                  onClick={() => {
+                    openTerminal();
+                    setMenuOpen(false);
+                  }}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-bg/60 py-2.5 font-mono text-xs text-muted hover:text-fg"
+                >
+                  <Terminal size={13} />
+                  CLI
+                </button>
+                <a
+                  href="/Vatsal_Gajera_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-line bg-bg/60 py-2.5 font-mono text-xs text-fg"
+                >
+                  Resume ↗
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

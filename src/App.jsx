@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "./hooks/useTheme";
 import Navbar from "./components/Navbar";
 import { motion, AnimatePresence } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
@@ -78,7 +77,6 @@ function SectionHeader({ num, label, title, italic, subtitle }) {
 }
 
 export default function App() {
-  const { isDark, toggle } = useTheme();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [liveIstClock, setLiveIstClock] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -88,6 +86,8 @@ export default function App() {
   const [previewDoc, setPreviewDoc] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [docImgError, setDocImgError] = useState(false);
+  const [showCredsModal, setShowCredsModal] = useState(false);
+  const [credsTab, setCredsTab] = useState("certs");
 
   // Inline 06 CLI state
   const [cliHistory, setCliHistory] = useState([
@@ -256,7 +256,7 @@ export default function App() {
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
 
-      <Navbar isDark={isDark} toggle={toggle} />
+      <Navbar />
       <CommandPalette />
       <InteractiveTerminal />
 
@@ -357,9 +357,8 @@ export default function App() {
             </div>
 
             {/* KPI Metrics Strip */}
-            <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
+            <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-4">
               {[
-                { n: 58, s: "K+", d: 0, l: "Records analyzed" },
                 { n: 1450, s: "+", d: 0, l: "DSA problems" },
                 { n: 1783, s: "", d: 0, l: "CodeChef rating" },
                 { n: 6, s: "", d: 0, l: "Projects" },
@@ -894,7 +893,7 @@ export default function App() {
               </div>
 
               {/* Certifications & Badges Card */}
-              <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-7">
+              <div className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-fg/[0.06] to-transparent animate-shimmer"
@@ -904,31 +903,41 @@ export default function App() {
                     <ShieldCheck size={20} />
                   </span>
                   <span className="font-mono text-[11px] text-muted">
-                    {certifications.length} Total
+                    {certifications.length} Certs · {badges.length} Badges
                   </span>
                 </div>
                 <h3 className="mt-5 text-lg font-medium">
                   Featured Certifications
                 </h3>
                 <ul className="mt-3 space-y-1.5 text-xs text-muted">
-                  {certifications.slice(0, 8).map((c) => (
-                    <li
-                      key={`${c.authority}-${c.name}`}
-                      className="flex items-center justify-between gap-2"
-                    >
-                      <span className="truncate text-fg/85">{c.name}</span>
-                      <span className="shrink-0 font-mono text-[10px] text-ember-2">
-                        {c.authority}
-                      </span>
+                  {certifications.slice(0, 6).map((c) => (
+                    <li key={`${c.authority}-${c.name}`}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openDocument(c.name, c.authority, c.year, c.image)
+                        }
+                        className="flex w-full items-center justify-between gap-2 text-left transition-colors hover:text-fg"
+                      >
+                        <span className="truncate text-fg/85">{c.name}</span>
+                        <span className="shrink-0 font-mono text-[10px] text-ember-2">
+                          {c.authority}
+                        </span>
+                      </button>
                     </li>
                   ))}
                 </ul>
-                {badges?.length > 0 && (
-                  <p className="mt-4 font-mono text-[11px] text-dim">
-                    +{badges.length} badge collections (IBM, NASA, GSSoC,
-                    LeetCode)
-                  </p>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCredsTab("certs");
+                    setShowCredsModal(true);
+                  }}
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-ember/40 bg-ember/10 px-4 py-2 font-mono text-[11px] text-ember-2 transition-colors hover:border-ember hover:bg-ember/20"
+                >
+                  View all {certifications.length} certs &amp; {badges.length}{" "}
+                  badges →
+                </button>
               </div>
             </div>
           </div>
@@ -1100,7 +1109,6 @@ export default function App() {
       <footer className="section-line py-8">
         <div className="container-x flex flex-col gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:flex-row md:items-center md:justify-between">
           <span>© 2026 Vatsal Gajera</span>
-          <span>Built with React, Framer Motion &amp; Tailwind</span>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -1110,6 +1118,126 @@ export default function App() {
           </button>
         </div>
       </footer>
+
+      {/* All Certifications & Badges Browser Modal */}
+      <AnimatePresence>
+        {showCredsModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowCredsModal(false)}
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
+                <div>
+                  <h4 className="text-lg font-medium text-fg">
+                    Certifications &amp; Badges
+                  </h4>
+                  <p className="font-mono text-[11px] text-muted">
+                    Click any item to open and view the credential
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCredsTab("certs")}
+                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+                      credsTab === "certs"
+                        ? "bg-ember text-white"
+                        : "border border-line text-muted hover:text-fg"
+                    }`}
+                  >
+                    Certifications ({certifications.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCredsTab("badges")}
+                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+                      credsTab === "badges"
+                        ? "bg-ember text-white"
+                        : "border border-line text-muted hover:text-fg"
+                    }`}
+                  >
+                    Badges ({badges.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowCredsModal(false)}
+                    className="ml-2 grid h-8 w-8 place-items-center rounded-full border border-line text-muted hover:text-fg"
+                    aria-label="Close credentials modal"
+                  >
+                    <X size={15} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid gap-3 overflow-y-auto p-6 sm:grid-cols-2 lg:grid-cols-3">
+                {credsTab === "certs"
+                  ? certifications.map((c, idx) => (
+                      <button
+                        key={`cert-${idx}`}
+                        type="button"
+                        onClick={() =>
+                          openDocument(c.name, c.authority, c.year, c.image)
+                        }
+                        className="group flex flex-col justify-between rounded-xl border border-line bg-bg/70 p-4 text-left transition-colors hover:border-ember/60 hover:bg-ember/5"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ember-2">
+                            <span>{c.authority}</span>
+                            <span className="text-muted">{c.year}</span>
+                          </div>
+                          <p className="mt-2 text-sm font-medium text-fg group-hover:text-white">
+                            {c.name}
+                          </p>
+                        </div>
+                        <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] text-muted group-hover:text-ember-2">
+                          View certificate <ArrowUpRight size={12} />
+                        </span>
+                      </button>
+                    ))
+                  : badges.map((b, idx) => (
+                      <button
+                        key={`badge-${idx}`}
+                        type="button"
+                        onClick={() =>
+                          openDocument(b.name, b.issuer, b.year, b.image)
+                        }
+                        className="group flex flex-col justify-between rounded-xl border border-line bg-bg/70 p-4 text-left transition-colors hover:border-ember/60 hover:bg-ember/5"
+                      >
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={b.image}
+                            alt={b.name}
+                            className="h-11 w-11 shrink-0 rounded-lg border border-line bg-white/5 object-contain p-1"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-ember-2">
+                              {b.issuer}
+                            </p>
+                            <p className="mt-0.5 text-sm font-medium text-fg line-clamp-2">
+                              {b.name}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] text-muted group-hover:text-ember-2">
+                          View badge <ArrowUpRight size={12} />
+                        </span>
+                      </button>
+                    ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Document / Offer Letter Preview Modal */}
       <AnimatePresence>

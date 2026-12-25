@@ -83,34 +83,38 @@ export default function InteractiveTerminal() {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className={`fixed bottom-36 right-5 z-[55] w-[90vw] max-w-md bg-[#1a1a1a] rounded-xl overflow-hidden shadow-2xl border border-white/10 ${isMinimized ? "h-10" : "h-[400px]"}`}
+            className={`fixed bottom-24 right-5 z-[95] w-[90vw] max-w-lg bg-[#0b0b0e] rounded-2xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.65)] border border-white/10 ${isMinimized ? "h-11" : "h-[410px]"}`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-2 bg-[#2a2a2a] border-b border-white/5 cursor-move">
+            <div className="flex items-center justify-between px-4 py-3 bg-[#0f0f12] border-b border-white/10 cursor-move">
               <div className="flex items-center gap-2">
-                <Terminal size={14} className="text-emerald-500" />
-                <span className="mono text-xs font-medium text-stone-300">
-                  vatsal-terminal — zsh
+                <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+                <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+                <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+                <span className="ml-2 font-mono text-[11px] text-[#9b9ba4]">
+                  vatsal@portfolio: ~ — zsh
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsMinimized(!isMinimized)}
-                  className="p-1 hover:bg-white/5 rounded"
+                  className="p-1 hover:bg-white/10 rounded text-[#9b9ba4] hover:text-white transition-colors"
+                  aria-label="Minimize terminal"
                 >
                   {isMinimized ? (
-                    <Maximize2 size={12} className="text-stone-400" />
+                    <Maximize2 size={12} />
                   ) : (
-                    <Minimize2 size={12} className="text-stone-400" />
+                    <Minimize2 size={12} />
                   )}
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
                   className="p-1 hover:bg-red-500/20 rounded group"
+                  aria-label="Close terminal"
                 >
                   <X
                     size={12}
-                    className="text-stone-400 group-hover:text-red-500"
+                    className="text-[#9b9ba4] group-hover:text-red-400"
                   />
                 </button>
               </div>
@@ -118,29 +122,33 @@ export default function InteractiveTerminal() {
 
             {/* Content */}
             {!isMinimized && (
-              <div className="flex flex-col h-[calc(400px-40px)] p-4 font-mono text-sm">
+              <div className="flex flex-col h-[calc(410px-44px)] p-4 sm:p-5 font-mono text-[13px] bg-[#0b0b0e]">
                 <div
                   ref={scrollRef}
-                  className="flex-1 overflow-y-auto space-y-2 scrollbar-hide text-stone-300"
+                  className="flex-1 overflow-y-auto space-y-2 text-[#9b9ba4]"
                 >
                   {history.map((line, i) => (
                     <p
                       key={i}
-                      className={line.startsWith(">") ? "text-emerald-400" : ""}
+                      className={`whitespace-pre-line ${
+                        line.startsWith(">") ? "text-[#ffb86b]" : ""
+                      }`}
                     >
                       {line}
                     </p>
                   ))}
                 </div>
-                <div className="mt-4 flex items-center gap-2 text-stone-400">
-                  <span className="text-emerald-500">➜</span>
-                  <span className="text-purple-400">~</span>
+                <div className="mt-4 flex items-center gap-2.5 border-t border-white/10 pt-3">
+                  <span className="shrink-0 text-[#ff6a1a]">
+                    vatsal@portfolio ~ %
+                  </span>
                   <input
                     id="terminal-input"
                     name="terminal-input"
                     aria-label="Terminal input"
                     autoFocus
-                    className="flex-1 bg-transparent border-none outline-none text-orange-400"
+                    placeholder="type a command…"
+                    className="flex-1 bg-transparent border-none outline-none text-[#f4f4f5] placeholder:text-[#5f5f68]"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleCommand}

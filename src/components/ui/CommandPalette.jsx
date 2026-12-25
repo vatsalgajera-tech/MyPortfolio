@@ -5,8 +5,9 @@ import { Search, User, Briefcase, Code, Mail, ArrowRight, Github, Linkedin, Moni
 const commands = [
   { id: 'about', label: 'About', icon: User, href: '#about' },
   { id: 'experience', label: 'Experience', icon: Briefcase, href: '#experience' },
-  { id: 'projects', label: 'Projects', icon: Code, href: '#projects' },
-  { id: 'skills', label: 'Skills', icon: Monitor, href: '#skills' },
+  { id: 'work', label: 'Projects', icon: Code, href: '#work' },
+  { id: 'stack', label: 'Skills', icon: Monitor, href: '#stack' },
+  { id: 'credentials', label: 'Credentials', icon: Terminal, href: '#credentials' },
   { id: 'contact', label: 'Contact', icon: Mail, href: '#contact' },
   { id: 'github', label: 'GitHub Profile', icon: Github, href: 'https://github.com/vatsalgajera-tech', external: true },
   { id: 'linkedin', label: 'LinkedIn Profile', icon: Linkedin, href: 'https://www.linkedin.com/in/vatsalgajera/', external: true },
