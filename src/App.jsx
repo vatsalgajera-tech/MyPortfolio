@@ -1175,20 +1175,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="section-line py-8">
-        <div className="container-x flex flex-col gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:flex-row md:items-center md:justify-between">
-          <span>© 2026 Vatsal Gajera</span>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="link-underline self-start text-left transition-colors hover:text-fg md:self-auto"
-          >
-            Back to top ↑
-          </button>
-        </div>
-      </footer>
-
       {/* All Certifications & Badges Browser Modal */}
       <AnimatePresence>
         {showCredsModal && (

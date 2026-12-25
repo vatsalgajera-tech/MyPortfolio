@@ -55,6 +55,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   const openTerminal = () =>
     window.dispatchEvent(new CustomEvent("open-terminal"));
 
@@ -160,57 +167,110 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Full-Screen Mobile Menu Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="container-x pb-4 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[95] flex flex-col justify-between bg-bg/98 px-6 pb-8 pt-4 backdrop-blur-xl md:hidden"
           >
-            <div className="mt-2 rounded-2xl border border-line bg-surface/95 p-4 backdrop-blur-md shadow-2xl">
-              <div className="grid grid-cols-2 gap-2">
-                {navSections.map((section) => (
-                  <a
+            {/* Top row: VG monogram + Close button */}
+            <div className="flex items-center justify-between">
+              <a
+                href="#top"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Back to top"
+                className="relative grid h-9 w-9 place-items-center rounded-full border border-line-strong bg-surface font-mono text-xs tracking-[0.1em] text-fg"
+              >
+                VG
+                <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-ember animate-pulse-dot" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                className="grid h-10 w-10 place-items-center rounded-full border border-line-strong text-fg transition-colors hover:border-ember/60 hover:text-ember"
+                aria-label="Close menu"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Bottom-anchored numbered links + footer row */}
+            <div className="mt-auto">
+              <nav aria-label="Mobile navigation" className="divide-y divide-line border-b border-line">
+                {navSections.map((section, idx) => (
+                  <motion.a
                     key={section.id}
                     href={section.href}
                     onClick={() => setMenuOpen(false)}
-                    className="rounded-xl border border-line px-3 py-2.5 text-center font-mono text-xs text-muted transition-colors hover:border-ember/50 hover:text-fg"
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{
+                      duration: 0.32,
+                      delay: 0.04 * idx,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="group flex items-baseline justify-between py-3.5 transition-colors"
                   >
-                    {section.label}
-                  </a>
+                    <span className="text-3xl font-medium tracking-[-0.03em] text-fg transition-colors group-hover:text-ember-2">
+                      {section.label}
+                    </span>
+                    <span className="font-mono text-xs text-muted transition-colors group-hover:text-ember">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </motion.a>
                 ))}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button
-                  onClick={() => {
-                    openTerminal();
-                    setMenuOpen(false);
-                  }}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-bg/60 px-3 py-2.5 font-mono text-xs text-muted hover:text-fg"
-                >
-                  <Terminal size={13} />
-                  CLI
-                </button>
+              </nav>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.24 }}
+                className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted"
+              >
                 <a
                   href="/Vatsal_Gajera_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-line bg-bg/60 px-3 py-2.5 font-mono text-xs text-fg"
+                  className="transition-colors hover:text-fg"
                 >
                   Resume ↗
                 </a>
                 <a
-                  href="#contact"
+                  href="https://www.linkedin.com/in/vatsalgajera/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="flex w-full items-center justify-center rounded-xl bg-fg px-4 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-ember hover:text-white"
+                  className="transition-colors hover:text-fg"
                 >
-                  Let&apos;s talk
+                  LinkedIn ↗
                 </a>
-              </div>
+                <a
+                  href="https://github.com/vatsalgajera-tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="transition-colors hover:text-fg"
+                >
+                  GitHub ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openTerminal();
+                  }}
+                  className="transition-colors hover:text-ember-2"
+                >
+                  CLI &gt;_
+                </button>
+              </motion.div>
             </div>
           </motion.div>
         )}
