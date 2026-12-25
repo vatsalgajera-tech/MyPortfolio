@@ -131,6 +131,15 @@ export default function Navbar({ isDark, toggle }) {
           </button>
 
           <a
+            href="/Vatsal_Gajera_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline hidden items-center gap-1 px-2 text-[13px] text-muted transition-colors hover:text-fg md:inline-flex"
+          >
+            Resume ↗
+          </a>
+
+          <a
             href="#contact"
             className="hidden rounded-full bg-fg px-4 py-2 text-[13px] font-medium text-bg transition-colors duration-300 hover:bg-ember hover:text-white md:inline-flex"
           >

@@ -35,11 +35,11 @@ import CountUp from "./components/ui/CountUp";
 const inlineCliCommands = {
   help: "Available: about, experience, projects, skills, contact, clear, sudo",
   about:
-    "Vatsal Gajera — Data Analyst Intern @ Medkart Pharmacy | MCA @ DDU (CGPA 8.07) | Python, ML & Full-Stack Developer.",
+    "Vatsal Gajera — Data Analyst Intern @ Medkart Pharmacy | MCA @ DDU (CGPA 8.03) | Python, ML & Full-Stack Developer.",
   experience:
-    "1. Data Analyst Intern @ Medkart Pharmacy (Dec 2026–Present, Ahmedabad)\n2. Data Science Intern @ Zidio Development (2 mos)\n3. Python Dev Intern @ Infotact Solutions (2 mos)\n4. Web Dev Intern @ Creative Insight IT Academy (1 mo)",
+    "1. Data Analyst Intern @ Medkart Pharmacy (Dec 2026–Present, Ahmedabad)\n2. Data Science Intern @ Zidio Development (2025, 2 mos)\n3. Python Dev Intern @ Infotact Solutions (2025, 2 mos)\n4. Web Dev Intern @ Creative Insight IT Academy (2024, 1 mo)",
   projects:
-    "01 PolicyKart (Next.js, PostgreSQL)\n02 VendorBridge AI (MERN, AI Scoring)\n03 Sales Analysis Dashboard (T-SQL, Power BI, Python)\n04 Ride Fare & Time Delay Prediction (Scikit-Learn)\n05 Smile Face Classification (TensorFlow, CNN)\n06 Nexus University (MERN, Live on Vercel)",
+    "01 PolicyKart (Next.js, PostgreSQL)\n02 Sales Analysis Dashboard (T-SQL, Power BI, Python)\n03 Ride Fare & Time Delay Prediction (Scikit-Learn)\n04 Smile Face Classification (TensorFlow, Keras, CNN)\n05 VendorBridge AI (MERN, AI Scoring)\n06 COVID-19 Analytics Dashboard (Python, Pandas, Seaborn)",
   skills:
     "Languages: Python, SQL, Java, JavaScript\nData/ML: Pandas, NumPy, Scikit-Learn, TensorFlow, Power BI\nWeb: Next.js, React, Node.js, Express, FastAPI, Tailwind\nDB: PostgreSQL, MySQL, MongoDB",
   contact: `Email: ${personalInfo.email} | GitHub: github.com/vatsalgajera-tech | LinkedIn: linkedin.com/in/vatsalgajera`,
@@ -165,15 +165,17 @@ export default function App() {
       num: "01",
       title: "Data Science & AI",
       subtitle: "Models that learn, not just report.",
-      items:
-        skillCategories.find((c) => c.category.includes("Data"))?.skills || [
-          "Python",
-          "Pandas",
-          "NumPy",
-          "Scikit-Learn",
-          "TensorFlow",
-          "OpenCV",
-        ],
+      items: [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "TensorFlow",
+        "Keras",
+        "OpenCV",
+        "Matplotlib",
+        "Seaborn",
+      ],
     },
     {
       num: "02",
@@ -257,45 +259,21 @@ export default function App() {
               </span>
             </div>
 
-            {/* Massive 2-tone Hero Title + Profile Card */}
-            <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <h1 className="text-[clamp(3.8rem,15vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
-                  <span className="block text-fg">Vatsal</span>
-                  <span className="outline-text block transition-colors duration-700 hover:text-fg">
-                    Gajera
-                  </span>
-                </h1>
-              </div>
-
-              <div className="hidden lg:flex lg:col-span-4 justify-end">
-                <div className="w-56 rounded-2xl border border-line bg-surface p-2.5 shadow-2xl">
-                  <div className="aspect-[4/4.5] overflow-hidden rounded-xl border border-line bg-bg">
-                    <img
-                      src="/images/profile3.png"
-                      alt="Vatsal Gajera"
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between px-1">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                      MCA · DDU (8.07)
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
-                      Active
-                    </span>
-                  </div>
-                </div>
-              </div>
+            {/* Massive 2-tone Hero Title */}
+            <div className="mt-8">
+              <h1 className="text-[clamp(3.8rem,15vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
+                <span className="block text-fg">Vatsal</span>
+                <span className="outline-text block transition-colors duration-700 hover:text-fg">
+                  Gajera
+                </span>
+              </h1>
             </div>
 
             {/* Pitch + CTAs */}
             <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
               <p className="max-w-xl text-balance text-lg leading-relaxed text-muted md:text-xl lg:col-span-7">
-                I turn raw datasets into clear business decisions, build
-                predictive ML models, and ship full-stack web platforms that
-                scale.
+                I analyze data with SQL, Python and Power BI, build machine
+                learning models, and turn ideas into full-stack web apps.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
@@ -349,11 +327,11 @@ export default function App() {
             {/* KPI Metrics Strip */}
             <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
               {[
-                { n: 4, s: "", d: 0, l: "Internships" },
-                { n: 1450, s: "+", d: 0, l: "DSA problems solved" },
-                { n: 8.07, s: "", d: 2, l: "MCA CGPA · DDU" },
-                { n: 6, s: "", d: 0, l: "Flagship projects" },
-                { n: 40, s: "+", d: 0, l: "Verified certifications" },
+                { n: 58, s: "K+", d: 0, l: "Records analyzed" },
+                { n: 1450, s: "+", d: 0, l: "DSA problems" },
+                { n: 1783, s: "", d: 0, l: "CodeChef rating" },
+                { n: 6, s: "", d: 0, l: "Projects" },
+                { n: 8.03, s: "", d: 2, l: "MCA CGPA" },
               ].map((stat) => (
                 <div key={stat.l} className="flex flex-col gap-1.5">
                   <dt className="order-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
@@ -475,8 +453,8 @@ export default function App() {
             <SectionHeader
               num="02"
               label="Experience"
-              title="Four internships,"
-              italic="one growing scope."
+              title="From web basics"
+              italic="to business data."
             />
 
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -583,6 +561,9 @@ export default function App() {
                         </header>
 
                         <div className="mt-6 space-y-3">
+                          {exp.summary && (
+                            <p className="text-muted">{exp.summary}</p>
+                          )}
                           {exp.points.map((pt, pIdx) => (
                             <p
                               key={pIdx}
@@ -608,27 +589,10 @@ export default function App() {
                           ))}
                         </ul>
 
-                        {/* Offer Letter & Certificate Buttons */}
-                        {(exp.offerLetter ||
-                          exp.trainingCertificate ||
+                        {/* Certificate Buttons (Offer letters kept private) */}
+                        {(exp.trainingCertificate ||
                           exp.internshipCertificate) && (
                           <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
-                            {exp.offerLetter && (
-                              <button
-                                onClick={() =>
-                                  openDocument(
-                                    "Offer Letter",
-                                    exp.company,
-                                    exp.role,
-                                    exp.offerLetter
-                                  )
-                                }
-                                className="cert-btn"
-                              >
-                                <span className="cert-btn-dot" />
-                                Offer Letter
-                              </button>
-                            )}
                             {exp.trainingCertificate && (
                               <button
                                 onClick={() =>
@@ -843,7 +807,7 @@ export default function App() {
                     Education
                   </span>
                   <span className="font-mono text-[11px] text-muted">
-                    2022 – 2027
+                    2025 – 2027
                   </span>
                 </div>
                 <div className="mt-5 space-y-4">
@@ -906,24 +870,25 @@ export default function App() {
                     <ShieldCheck size={20} />
                   </span>
                   <span className="font-mono text-[11px] text-muted">
-                    {certifications.length} Issuers
+                    {certifications.length} Total
                   </span>
                 </div>
                 <h3 className="mt-5 text-lg font-medium">
-                  Verified Certifications
+                  Featured Certifications
                 </h3>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {[...new Set(certifications.map((c) => c.authority))].map(
-                    (auth) => (
-                      <span
-                        key={auth}
-                        className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-muted"
-                      >
-                        {auth}
+                <ul className="mt-3 space-y-1.5 text-xs text-muted">
+                  {certifications.slice(0, 8).map((c) => (
+                    <li
+                      key={`${c.authority}-${c.name}`}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span className="truncate text-fg/85">{c.name}</span>
+                      <span className="shrink-0 font-mono text-[10px] text-ember-2">
+                        {c.authority}
                       </span>
-                    )
-                  )}
-                </div>
+                    </li>
+                  ))}
+                </ul>
                 {badges?.length > 0 && (
                   <p className="mt-4 font-mono text-[11px] text-dim">
                     +{badges.length} badge collections (IBM, NASA, GSSoC,
@@ -1006,10 +971,10 @@ export default function App() {
             </div>
 
             <h2 className="mt-8 text-[clamp(2.75rem,8.5vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.045em]">
-              Let&apos;s build something
+              Open to new
               <br />
               <span className="font-serif italic font-normal text-ember-2">
-                reliable.
+                opportunities.
               </span>
             </h2>
 
@@ -1045,6 +1010,15 @@ export default function App() {
                 className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/40"
               >
                 <FaGithub size={15} /> GitHub <ArrowUpRight size={14} />
+              </a>
+
+              <a
+                href="/Vatsal_Gajera_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-muted transition-colors hover:text-fg"
+              >
+                Download resume <ArrowUpRight size={14} />
               </a>
             </div>
 

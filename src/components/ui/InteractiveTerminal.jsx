@@ -5,11 +5,11 @@ import { Terminal, X, Minimize2, Maximize2 } from "lucide-react";
 const commands = {
   help: "Available commands: about, experience, projects, skills, certifications, badges, achievements, contact, hobbies, clear, exit",
   about:
-    "Vatsal Gajera — Data Analyst Intern @ Medkart Pharmacy | MCA @ DDU (CGPA 8.07) | Python & Full-Stack Developer | Ahmedabad, Gujarat.",
+    "Vatsal Gajera — Data Analyst Intern @ Medkart Pharmacy | MCA @ DDU (CGPA 8.03) | Python & Full-Stack Developer | Ahmedabad, Gujarat.",
   experience:
-    "1. Data Analyst Intern @ Medkart Pharmacy (Ahmedabad, On-site, Dec 2026–Present) — Data Analysis, MySQL, Python, SQL.\n2. Data Science Intern @ Zidio Development (Remote, 2 months) — Python, Pandas, NumPy, ML.\n3. Python Dev Intern @ Infotact Solutions (Remote, 2 months) — Django, MySQL, REST APIs.\n4. Web Dev Intern @ Creative Insight IT Academy (On-site, 1 month) — HTML, CSS, JS, Tailwind, MySQL.",
+    "1. Data Analyst Intern @ Medkart Pharmacy (Ahmedabad, Dec 2026–Present) — Applying SQL and Python to pharmacy business data.\n2. Data Science Intern @ Zidio Development (2025, 2 months) — Explored data and practised predictive modelling.\n3. Python Dev Intern @ Infotact Solutions (2025, 2 months) — Strengthened Python & OOP through project work.\n4. Web Dev Intern @ Creative Insight IT Academy (2024, 1 month) — Built my foundation in web development.",
   projects:
-    "1. PolicyKart — InsurTech Sales & Management Platform (Next.js, PostgreSQL, RBAC)\n2. VendorBridge AI — AI-Powered Procurement ERP (MERN, Odoo x KSV Hackathon)\n3. Sales Analysis Dashboard (T-SQL, Power BI, Python — 58K+ records)\n4. Ride Fare & Time Delay Prediction (Python, Scikit-Learn, Regression & Classification)\n5. Smile Face Classification (TensorFlow, Keras, CNN, Computer Vision)\n6. Nexus University — Academic Platform (MERN, live: nexusuniversity.vercel.app)",
+    "1. PolicyKart (Next.js, PostgreSQL, RBAC)\n2. Sales Analysis Dashboard (T-SQL, Power BI, Python — 58K+ records)\n3. Ride Fare & Time Delay Prediction (Python, Scikit-Learn)\n4. Smile Face Classification (TensorFlow, Keras, CNN)\n5. VendorBridge AI — Procurement ERP (MERN, AI Scoring)\n6. COVID-19 Analytics Dashboard (Python, Pandas, Seaborn)",
   skills:
     "Languages: Python, SQL, Java, JavaScript, HTML5, CSS3\nData Science: NumPy, Pandas, Matplotlib, Seaborn, Scikit-Learn, TensorFlow, OpenCV\nBI: Power BI, Tableau\nBackend: FastAPI, Node.js, Express.js\nFrontend: React, Tailwind CSS, Vite\nDatabases: PostgreSQL, MySQL, MongoDB\nTools: Git, GitHub, Postman, Jupyter Notebook, VS Code\nCloud: Azure, Vercel",
   achievements:

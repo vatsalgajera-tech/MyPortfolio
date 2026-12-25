@@ -194,25 +194,19 @@ export default function ProjectVisual({ title }) {
                 58,000<span className="text-ember-2">+</span>
               </div>
             </div>
-            <div className="flex flex-1 flex-col justify-center gap-2 rounded-lg border border-line p-3">
-              {[
-                { k: "T-SQL ETL", w: "94%" },
-                { k: "DAX KPIs", w: "88%" },
-                { k: "Python .pbix", w: "90%" },
-              ].map((m) => (
-                <div key={m.k}>
-                  <div className="flex justify-between font-mono text-[9px] text-muted">
-                    <span>{m.k}</span>
-                    <span>{m.w}</span>
-                  </div>
-                  <div className="mt-1 h-1 overflow-hidden rounded-full bg-fg/10">
-                    <div
-                      className="h-full rounded-full bg-ember"
-                      style={{ width: m.w }}
-                    />
-                  </div>
-                </div>
-              ))}
+            <div className="flex flex-1 flex-col justify-center gap-2.5 rounded-lg border border-line p-3 font-mono text-[10px]">
+              <div className="flex items-center justify-between text-muted">
+                <span>Model</span>
+                <span className="text-fg">Star Schema</span>
+              </div>
+              <div className="flex items-center justify-between text-muted">
+                <span>Metrics</span>
+                <span className="text-fg">DAX KPIs</span>
+              </div>
+              <div className="flex items-center justify-between text-muted">
+                <span>Source</span>
+                <span className="text-ember-2">T-SQL + .pbix</span>
+              </div>
             </div>
           </div>
         </div>
@@ -252,14 +246,14 @@ export default function ProjectVisual({ title }) {
         { t: "Confidence", s: "softmax score" },
       ],
     },
-    "Nexus University": {
-      tag: "MERN STACK · LIVE ON VERCEL",
-      left: { t: "Role Auth", s: "JWT · RBAC" },
-      mid: { t: "Express API", s: "Node + MongoDB" },
+    "COVID-19 Analytics Dashboard": {
+      tag: "PYTHON · PANDAS · SEABORN · EDA",
+      left: { t: "Raw CSV", s: "case records" },
+      mid: { t: "EDA Pipeline", s: "cleaning & stats" },
       right: [
-        { t: "Attendance", s: "real-time logs" },
-        { t: "Materials", s: "study sharing" },
-        { t: "Leaves", s: "approval flow" },
+        { t: "Trends", s: "time-series" },
+        { t: "State Split", s: "regional impact" },
+        { t: "Charts", s: "matplotlib / seaborn" },
       ],
     },
   };

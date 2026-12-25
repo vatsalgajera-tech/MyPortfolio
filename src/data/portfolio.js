@@ -2,8 +2,8 @@ export const personalInfo = {
   name: "Vatsal Gajera",
   tagline: "Data Analyst · Data Scientist · Python Developer · AI Enthusiast",
   bio: [
-    "MCA student at Dharmsinh Desai University, Nadiad (2025–2027), CGPA: 8.07. Previously completed BCA from Saurastra University, Rajkot (2022–2025), CGPA: 8.39.",
-    "Data Science Intern at Zidio Development - worked on real-world datasets using Python, Pandas, and NumPy, building ML models for predictive analytics. Python Developer Intern at Infotact Solutions - built Django web applications with MySQL, implementing authentication, form validation, and CRUD operations. Web Developer Intern at Creative Insight IT Academy - collaborated on frontend integration and UI enhancement using Tailwind CSS.",
+    "MCA student at Dharmsinh Desai University, Nadiad (2025–2027), CGPA: 8.03. Previously completed BCA from Saurashtra University (2022–2025), CGPA: 8.39.",
+    "Data Analyst Intern at Medkart Pharmacy — applying SQL and Python to retail pharmacy business data. Previously interned at Zidio Development (Data Science), Infotact Solutions (Core Python & OOP), and Creative Insight IT Academy (Web Development).",
   ],
   email: "vatsalgajera.tech@gmail.com",
   phone: "+91 9723140922",
@@ -31,13 +31,12 @@ export const experiences = [
     isCurrent: true,
     location: "Ahmedabad, Gujarat, India · On-site",
     period: "Dec 2026 – Present · 1 mo",
-    offerLetter: "/images/certs/Internships/Medkart-OfferLetter.jpg",
+    summary: "Applying SQL and Python to pharmacy business data.",
     tech: ["Data Analysis", "MySQL", "Python", "SQL", "Excel"],
     points: [
-      "Analyzing pharmacy retail, inventory, and sales datasets using MySQL and Python to uncover operational insights.",
-      "Writing optimized SQL queries for reporting, data extraction, and trend tracking across store operations.",
-      "Cleaning, validating, and structuring raw datasets to support accurate business dashboards and decision-making.",
-      "Collaborating with cross-functional teams to automate recurring data analysis workflows.",
+      "Writing SQL queries in MySQL to extract, filter, and summarize business datasets.",
+      "Cleaning and structuring raw spreadsheets and query outputs using Python and Excel.",
+      "Supporting recurring operational reports and data validation checks.",
     ],
   },
   {
@@ -46,8 +45,8 @@ export const experiences = [
     role: "Data Science Intern",
     type: "Internship",
     location: "Bengaluru, Karnataka · Remote",
-    period: "2 Months",
-    offerLetter: "/images/certs/Internships/Zidio-DataSciOfferLetter.jpg",
+    period: "2025 · 2 Months",
+    summary: "Explored data and practised predictive modelling.",
     trainingCertificate: "/images/certs/Internships/Zidio-DS-Traning.jpg",
     internshipCertificate: "/images/certs/Internships/Zidio-DS-Intern.jpg",
     tech: [
@@ -63,7 +62,6 @@ export const experiences = [
       "Applied Pandas and NumPy for data manipulation, feature engineering, and statistical analysis.",
       "Developed visualizations and reports to identify trends, patterns, and actionable insights.",
       "Assisted in building and evaluating machine learning models for predictive analytics tasks.",
-      "Collaborated on testing, validation, and optimization of data science workflows.",
     ],
   },
   {
@@ -71,22 +69,17 @@ export const experiences = [
     companyUrl: "https://infotact.in/",
     role: "Python Developer Intern",
     type: "Internship",
-    offerLetter: [
-      "/images/certs/Internships/Infotact-OfferLetter1.jpg",
-      "/images/certs/Internships/Infotact-OfferLetter2.jpg",
-    ],
     trainingCertificate:
       "/images/certs/Internships/Infotact-Python-Traning.jpg",
     internshipCertificate: "/images/certs/Internships/Infotact-Python.jpg",
     location: "Bengaluru, Karnataka · Remote",
-    period: "2 Months",
-    tech: ["Python", "Django", "MySQL", "REST APIs", "Authentication"],
+    period: "2025 · 2 Months",
+    summary: "Strengthened Python through project work.",
+    tech: ["Python", "OOP", "MySQL", "Data Structures", "CLI Apps"],
     points: [
-      "Developed web applications using Python and Django framework.",
-      "Built backend functionalities and database models for various application features.",
-      "Worked with MySQL for database design and CRUD operations.",
-      "Implemented authentication and form validation features.",
-      "Participated in testing and debugging to ensure application reliability.",
+      "Built modular Python programs applying object-oriented programming (OOP) principles.",
+      "Connected Python scripts with MySQL for structured data storage and CRUD operations.",
+      "Practised debugging, exception handling, and clean code organization across project tasks.",
     ],
   },
   {
@@ -95,14 +88,14 @@ export const experiences = [
     role: "Web Developer Intern",
     internshipCertificate: "/images/certs/Internships/Creative-Internship.png",
     type: "Internship",
-    location: "Rajkot, Gujarat, India · On Site",
-    period: "1 Month",
+    location: "Gujarat, India · On-site",
+    period: "2024 · 1 Month",
+    summary: "Built my foundation in web development.",
     tech: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "MySQL"],
     points: [
       "Collaborated on frontend integration and UI enhancement using Tailwind CSS.",
-      "Developed responsive frontend components using modern web technologies.",
-      "Integrated MySQL database for CRUD operations.",
-      "Tested and debugged applications to ensure smooth functionality.",
+      "Developed responsive frontend components using HTML, CSS, and JavaScript.",
+      "Integrated MySQL database for basic CRUD operations and tested page flows.",
     ],
   },
 ];
@@ -112,10 +105,10 @@ export const education = [
     institution: "Dharmsinh Desai University",
     degree: "Master of Computer Applications (MCA) · Pursuing",
     period: "2025—2027",
-    score: "CGPA: 8.07",
+    score: "CGPA: 8.03",
   },
   {
-    institution: "Saurastra University",
+    institution: "Saurashtra University",
     degree: "Bachelor of Computer Applications (BCA)",
     period: "2022—2025",
     score: "CGPA: 8.39",
@@ -144,7 +137,7 @@ export const projects = [
   {
     title: "PolicyKart",
     subtitle: "InsurTech Sales & Management Platform · Next.js + PostgreSQL",
-    impact: "3 role portals (Admin, Agent, Customer) with DB document verification & commission tracking",
+    impact: "One platform connecting admins, agents and customers",
     description:
       "Agent-centric insurance sales and management platform (Life, Vehicle, Health) featuring Admin, Agent, and Customer portals, eligibility-filtered policy links, database document verification, claims processing, and commission tracking.",
     tech: [
@@ -160,28 +153,9 @@ export const projects = [
     },
   },
   {
-    title: "VendorBridge AI",
-    subtitle: "AI-Powered Procurement ERP · MERN Stack · Odoo x KSV Hackathon",
-    impact: "Automated RFQ evaluation & AI vendor scoring built for Odoo x KSV Hackathon",
-    description:
-      "AI-powered procurement ERP with vendor management, RFQ workflows, quotation evaluation, intelligent vendor recommendations, purchase orders, invoices, and analytics dashboards.",
-    tech: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "JWT",
-      "Redux",
-      "AI Scoring",
-    ],
-    links: {
-      source: "https://github.com/vatsalgajera-tech/VendorBridge-AI",
-    },
-  },
-  {
     title: "Sales Analysis Dashboard",
     subtitle: "Data Analysis & Visualization Project · SQL + Power BI + Python",
-    impact: "Star-schema model & DAX analytics across 58K+ AdventureWorks DW sales records",
+    impact: "Turns 58K+ sales records into business KPIs",
     description:
       "Sales Analysis Dashboard built with SQL (AdventureWorks DW 2019) and Power BI — star schema data model, DAX measures, and Python-based .pbix generator across 58K+ internet sales records.",
     tech: ["Python", "Pandas", "NumPy", "Power BI", "Dashboard", "SQL"],
@@ -192,7 +166,7 @@ export const projects = [
   {
     title: "Ride Fare & Time Delay Prediction",
     subtitle: "Predictive Machine Learning Project · Python + Scikit-Learn",
-    impact: "Multi-target ML pipeline predicting fare, travel duration, and delay risk",
+    impact: "Estimates fare, travel time and delay risk",
     description:
       "End-to-end machine learning project predicting ride fare, estimated travel time, and delay risk using regression and classification models with exploratory data analysis.",
     tech: [
@@ -211,7 +185,7 @@ export const projects = [
   {
     title: "Smile Face Classification",
     subtitle: "Deep Learning & Computer Vision · TensorFlow + Keras",
-    impact: "CNN-based binary facial expression classifier with automated preprocessing",
+    impact: "Classifies faces as smiling or not",
     description:
       "Deep learning image classification project using Convolutional Neural Networks (CNNs) to detect and classify facial images into Smile and Non-Smile categories.",
     tech: [
@@ -227,24 +201,40 @@ export const projects = [
     },
   },
   {
-    title: "Nexus University",
-    subtitle: "Full-Stack Academic Platform · MERN Stack",
-    impact: "Live deployed multi-role campus portal handling attendance, records & leaves",
+    title: "VendorBridge AI",
+    subtitle: "AI-Powered Procurement ERP · MERN Stack · Odoo x KSV Hackathon",
+    impact: "Brings procurement from RFQ to invoice into one place",
     description:
-      "MERN-based university management system with role-based access, attendance management, academic records, study material sharing, leave management, and secure authentication.",
+      "AI-powered procurement ERP with vendor management, RFQ workflows, quotation evaluation, intelligent vendor recommendations, purchase orders, invoices, and analytics dashboards.",
     tech: [
       "React.js",
       "Node.js",
       "Express.js",
       "MongoDB",
       "JWT",
-      "Vercel",
-      "Render",
+      "Redux",
+      "AI Scoring",
     ],
     links: {
-      live: "https://nexusuniversity.vercel.app/",
-      source:
-        "https://github.com/vatsalgajera-tech/University-Management-System",
+      source: "https://github.com/vatsalgajera-tech/VendorBridge-AI",
+    },
+  },
+  {
+    title: "COVID-19 Analytics Dashboard",
+    subtitle: "Data Analysis & Visualization Project · Python + Pandas",
+    impact: "Uncovers pandemic trends and state-level insights through EDA",
+    description:
+      "Performed end-to-end COVID-19 data analysis including data cleaning, exploratory data analysis (EDA), statistical insights, trend analysis, and visualization using Python and Pandas.",
+    tech: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn",
+      "Jupyter Notebook",
+    ],
+    links: {
+      source: "https://github.com/vatsalgajera-tech/COVID-19-Data-Analytics",
     },
   },
 ];
