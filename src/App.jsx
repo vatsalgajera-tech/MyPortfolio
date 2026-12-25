@@ -1076,7 +1076,7 @@ export default function App() {
         {/* 07 — CONTACT */}
         <section
           id="contact"
-          className="section-line relative overflow-hidden pt-24 pb-12 md:pt-32 md:pb-14"
+          className="section-line relative overflow-hidden pt-24 pb-30 md:pt-32 md:pb-14"
         >
           <div
             aria-hidden="true"
