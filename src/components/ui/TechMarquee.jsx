@@ -1,74 +1,66 @@
-import { motion } from "framer-motion";
-import {
-  SiPython,
-  SiJavascript,
-  SiOpenjdk,
-  SiReact,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiMysql,
-  SiPostgresql,
-  SiTailwindcss,
-  SiNumpy,
-  SiPandas,
-  SiScikitlearn,
-  SiTensorflow,
-  SiGit,
-  SiPostman,
-} from "react-icons/si";
-
-const skills = [
-  { name: "Python", icon: SiPython },
-  { name: "JavaScript", icon: SiJavascript },
-  { name: "Java", icon: SiOpenjdk },
-  { name: "React.js", icon: SiReact },
-  { name: "Node.js", icon: SiNodedotjs },
-  { name: "Express.js", icon: SiExpress },
-  { name: "MongoDB", icon: SiMongodb },
-  { name: "MySQL", icon: SiMysql },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "NumPy", icon: SiNumpy },
-  { name: "Pandas", icon: SiPandas },
-  { name: "Scikit-learn", icon: SiScikitlearn },
-  { name: "TensorFlow", icon: SiTensorflow },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "Git", icon: SiGit },
-  { name: "Postman", icon: SiPostman },
+const techItems = [
+  "Python",
+  "Next.js",
+  "React.js",
+  "PostgreSQL",
+  "MySQL",
+  "MongoDB",
+  "Scikit-Learn",
+  "TensorFlow",
+  "Power BI",
+  "Pandas",
+  "NumPy",
+  "Node.js",
+  "Express.js",
+  "FastAPI",
+  "Tailwind CSS",
+  "Git & GitHub",
 ];
 
 export default function TechMarquee() {
-  // Duplicate skills to ensure seamless looping
-  const duplicatedSkills = [...skills, ...skills, ...skills];
+  const rowOne = [...techItems, ...techItems];
+  const rowTwo = [...[...techItems].reverse(), ...[...techItems].reverse()];
 
   return (
-    <div className="relative w-full overflow-hidden py-10 bg-[color:var(--bg-0)]/50 border-y border-[color:var(--line)] tech-marquee-container">
-      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[color:var(--bg-0)] to-transparent z-10 fade-left" />
-      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[color:var(--bg-0)] to-transparent z-10 fade-right" />
-
-      <motion.div
-        className="flex items-center gap-12 w-fit whitespace-nowrap marquee-track"
-        animate={{ x: [0, -1920] }}
-        transition={{
-          x: {
-            repeat: Infinity,
-            repeatType: "loop",
-            duration: 40,
-            ease: "linear",
-          },
-        }}
+    <section
+      aria-label="Technologies"
+      className="section-line relative py-10 md:py-14"
+    >
+      {/* Row 1: Solid */}
+      <div
+        className="group relative flex w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
+        aria-hidden="true"
       >
-        {duplicatedSkills.map((skill, index) => (
-          <div key={index} className="flex items-center gap-3 group px-4">
-            <div className="w-10 h-10 rounded-xl bg-[color:var(--card-strong)] border border-[color:var(--line)] flex items-center justify-center text-[color:var(--muted)] group-hover:text-[color:var(--accent)] group-hover:border-[color:var(--accent)] transition-all duration-300">
-              {skill.icon && <skill.icon size={20} />}
-            </div>
-            <span className="mono text-xs font-medium text-[color:var(--muted)] group-hover:text-[color:var(--txt)] transition-colors">
-              {skill.name}
+        <div className="flex shrink-0 items-center gap-10 pr-10 will-change-transform group-hover:[animation-play-state:paused] animate-marquee">
+          {rowOne.map((item, idx) => (
+            <span
+              key={`r1-${idx}`}
+              className="flex items-center gap-10 whitespace-nowrap text-4xl font-medium tracking-[-0.03em] text-fg md:text-6xl"
+            >
+              {item}
+              <span className="h-1.5 w-1.5 rounded-full bg-ember/70" />
             </span>
-          </div>
-        ))}
-      </motion.div>
-    </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Row 2: Outlined Reverse */}
+      <div
+        className="group relative mt-4 flex w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
+        aria-hidden="true"
+      >
+        <div className="flex shrink-0 items-center gap-10 pr-10 will-change-transform group-hover:[animation-play-state:paused] animate-marquee-reverse">
+          {rowTwo.map((item, idx) => (
+            <span
+              key={`r2-${idx}`}
+              className="flex items-center gap-10 whitespace-nowrap outline-text text-4xl font-medium tracking-[-0.03em] md:text-6xl"
+            >
+              {item}
+              <span className="h-1.5 w-1.5 rounded-full bg-ember/70" />
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
