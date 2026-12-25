@@ -638,11 +638,6 @@ export default function App() {
                             <div className="min-w-0">
                               <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.02em] md:text-3xl">
                                 {exp.role}
-                                {exp.isCurrent && (
-                                  <span className="rounded-full border border-ember/50 bg-ember/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ember-2">
-                                    Present
-                                  </span>
-                                )}
                               </h3>
                               <a
                                 href={exp.companyUrl}
