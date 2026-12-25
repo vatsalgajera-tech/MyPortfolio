@@ -1,73 +1,99 @@
-import { useState, useEffect, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Search, User, Briefcase, Code, Mail, ArrowRight, Github, Linkedin, Monitor, Terminal } from 'lucide-react'
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Search,
+  User,
+  Briefcase,
+  Code,
+  Mail,
+  ArrowRight,
+  Monitor,
+  Terminal,
+  Award,
+} from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const commands = [
-  { id: 'about', label: 'About', icon: User, href: '#about' },
-  { id: 'experience', label: 'Experience', icon: Briefcase, href: '#experience' },
-  { id: 'work', label: 'Projects', icon: Code, href: '#work' },
-  { id: 'stack', label: 'Skills', icon: Monitor, href: '#stack' },
-  { id: 'credentials', label: 'Credentials', icon: Terminal, href: '#credentials' },
-  { id: 'contact', label: 'Contact', icon: Mail, href: '#contact' },
-  { id: 'github', label: 'GitHub Profile', icon: Github, href: 'https://github.com/vatsalgajera-tech', external: true },
-  { id: 'linkedin', label: 'LinkedIn Profile', icon: Linkedin, href: 'https://www.linkedin.com/in/vatsalgajera/', external: true },
-]
+  { id: "about", label: "About", icon: User, href: "#about" },
+  { id: "experience", label: "Experience", icon: Briefcase, href: "#experience" },
+  { id: "work", label: "Projects", icon: Code, href: "#work" },
+  { id: "stack", label: "Technical Skills", icon: Monitor, href: "#stack" },
+  { id: "credentials", label: "Credentials", icon: Award, href: "#credentials" },
+  { id: "terminal", label: "CLI Terminal", icon: Terminal, href: "#terminal" },
+  { id: "contact", label: "Contact", icon: Mail, href: "#contact" },
+  {
+    id: "github",
+    label: "GitHub Profile",
+    icon: FaGithub,
+    href: "https://github.com/vatsalgajera-tech",
+    external: true,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn Profile",
+    icon: FaLinkedin,
+    href: "https://www.linkedin.com/in/vatsalgajera/",
+    external: true,
+  },
+];
 
 export default function CommandPalette() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const filteredCommands = commands.filter(cmd =>
+  const filteredCommands = commands.filter((cmd) =>
     cmd.label.toLowerCase().includes(query.toLowerCase())
-  )
+  );
 
-  const close = useCallback(() => setIsOpen(false), [])
+  const close = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault()
-        setIsOpen(prev => !prev)
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setIsOpen((prev) => !prev);
       }
-      if (e.key === 'Escape') {
-        setIsOpen(false)
+      if (e.key === "Escape") {
+        setIsOpen(false);
       }
-    }
-    const handleOpenEvent = () => setIsOpen(true)
-    window.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('open-command-palette', handleOpenEvent)
+    };
+    const handleOpenEvent = () => setIsOpen(true);
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("open-command-palette", handleOpenEvent);
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('open-command-palette', handleOpenEvent)
-    }
-  }, [])
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("open-command-palette", handleOpenEvent);
+    };
+  }, []);
 
   useEffect(() => {
-    setSelectedIndex(0)
-  }, [query])
+    setSelectedIndex(0);
+  }, [query]);
 
   const onSelect = (cmd) => {
     if (cmd.external) {
-      window.open(cmd.href, '_blank')
+      window.open(cmd.href, "_blank", "noopener,noreferrer");
     } else {
-      window.location.hash = cmd.href
+      window.location.hash = cmd.href;
     }
-    close()
-  }
+    close();
+  };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setSelectedIndex(prev => (prev + 1) % filteredCommands.length)
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setSelectedIndex(prev => (prev - 1 + filteredCommands.length) % filteredCommands.length)
-    } else if (e.key === 'Enter' && filteredCommands[selectedIndex]) {
-      e.preventDefault()
-      onSelect(filteredCommands[selectedIndex])
+    if (e.key === "ArrowDown" && filteredCommands.length > 0) {
+      e.preventDefault();
+      setSelectedIndex((prev) => (prev + 1) % filteredCommands.length);
+    } else if (e.key === "ArrowUp" && filteredCommands.length > 0) {
+      e.preventDefault();
+      setSelectedIndex(
+        (prev) => (prev - 1 + filteredCommands.length) % filteredCommands.length
+      );
+    } else if (e.key === "Enter" && filteredCommands[selectedIndex]) {
+      e.preventDefault();
+      onSelect(filteredCommands[selectedIndex]);
     }
-  }
+  };
 
   return (
     <AnimatePresence>
@@ -78,26 +104,34 @@ export default function CommandPalette() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-[95] bg-black/75 backdrop-blur-sm"
           />
-          <div className="fixed inset-0 z-[70] flex items-start justify-center pt-[15vh] px-4">
+          <div
+            onClick={close}
+            className="fixed inset-0 z-[100] flex items-start justify-center px-3 pt-[12vh] sm:px-4 sm:pt-[15vh]"
+          >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 10 }}
+              initial={{ scale: 0.96, opacity: 0, y: 10 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 10 }}
-              className="w-full max-w-lg overflow-hidden glass-card rounded-2xl shadow-2xl border border-[color:var(--line)] bg-[color:var(--card-strong)]"
+              exit={{ scale: 0.96, opacity: 0, y: 10 }}
+              transition={{ duration: 0.18 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_30px_100px_rgba(0,0,0,0.7)]"
             >
-              <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[color:var(--line)]">
-                <Search size={18} className="text-[color:var(--muted)]" />
+              <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
+                <Search size={16} className="shrink-0 text-ember-2" />
                 <input
+                  id="command-palette-input"
+                  name="command-palette-input"
+                  aria-label="Command palette search"
                   autoFocus
-                  placeholder="Type a command or search..."
-                  className="w-full bg-transparent border-none outline-none text-sm font-medium text-[color:var(--txt)] placeholder-[color:var(--muted)]"
+                  placeholder="Type a section or link..."
+                  className="w-full bg-transparent text-sm text-fg outline-none placeholder:text-muted"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
                 />
-                <kbd className="mono text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--line)] text-[color:var(--muted)] bg-[color:var(--bg-0)]">
+                <kbd className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
                   ESC
                 </kbd>
               </div>
@@ -107,42 +141,39 @@ export default function CommandPalette() {
                   filteredCommands.map((cmd, idx) => (
                     <button
                       key={cmd.id}
+                      type="button"
                       onClick={() => onSelect(cmd)}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors ${selectedIndex === idx
-                          ? 'bg-[color:var(--accent-soft)] text-[color:var(--txt)]'
-                          : 'text-[color:var(--muted)] hover:bg-[color:var(--accent-soft)] hover:text-[color:var(--txt)]'
-                        }`}
+                      className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 transition-colors ${
+                        selectedIndex === idx
+                          ? "bg-ember/15 text-fg"
+                          : "text-muted hover:bg-ember/10 hover:text-fg"
+                      }`}
                     >
                       <div className="flex items-center gap-3">
-                        <cmd.icon size={16} />
+                        <cmd.icon
+                          size={15}
+                          className={
+                            selectedIndex === idx ? "text-ember-2" : "text-muted"
+                          }
+                        />
                         <span className="text-sm font-medium">{cmd.label}</span>
                       </div>
                       {selectedIndex === idx && (
-                        <ArrowRight size={14} className="text-[color:var(--accent)]" />
+                        <ArrowRight size={14} className="text-ember-2" />
                       )}
                     </button>
                   ))
                 ) : (
-                  <div className="p-8 text-center">
-                    <p className="text-sm text-[color:var(--muted)]">No results found.</p>
-                  </div>
+                  <p className="py-6 text-center font-mono text-xs text-muted">
+                    No matching commands
+                  </p>
                 )}
-              </div>
-
-              <div className="flex items-center justify-between px-4 py-3 bg-[color:var(--bg-0)] border-t border-[color:var(--line)]">
-                <p className="mono text-[10px] text-[color:var(--muted)]">
-                  Navigate with arrows, Enter to select
-                </p>
-                <div className="flex items-center gap-1.5">
-                  <Terminal size={12} className="text-[color:var(--muted)]" />
-                  <span className="mono text-[10px] text-[color:var(--muted)]">Command Palette</span>
-                </div>
               </div>
             </motion.div>
           </div>
         </>
       )}
     </AnimatePresence>
-  )
+  );
 }

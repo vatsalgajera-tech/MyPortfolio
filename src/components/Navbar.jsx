@@ -183,13 +183,13 @@ export default function Navbar() {
                   </a>
                 ))}
               </div>
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   onClick={() => {
                     openTerminal();
                     setMenuOpen(false);
                   }}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-bg/60 py-2.5 font-mono text-xs text-muted hover:text-fg"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-bg/60 px-3 py-2.5 font-mono text-xs text-muted hover:text-fg"
                 >
                   <Terminal size={13} />
                   CLI
@@ -199,9 +199,16 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-line bg-bg/60 py-2.5 font-mono text-xs text-fg"
+                  className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-line bg-bg/60 px-3 py-2.5 font-mono text-xs text-fg"
                 >
                   Resume ↗
+                </a>
+                <a
+                  href="#contact"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex w-full items-center justify-center rounded-xl bg-fg px-4 py-2.5 text-xs font-medium text-bg transition-colors hover:bg-ember hover:text-white"
+                >
+                  Let&apos;s talk
                 </a>
               </div>
             </div>

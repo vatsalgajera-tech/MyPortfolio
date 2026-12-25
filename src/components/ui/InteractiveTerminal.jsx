@@ -83,7 +83,7 @@ export default function InteractiveTerminal() {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className={`fixed bottom-24 right-5 z-[95] w-[90vw] max-w-lg bg-[#0b0b0e] rounded-2xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.65)] border border-white/10 ${isMinimized ? "h-11" : "h-[410px]"}`}
+            className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-5 z-[95] w-[calc(100vw-1.5rem)] max-w-lg bg-[#0b0b0e] rounded-2xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.65)] border border-white/10 ${isMinimized ? "h-11" : "h-[380px] sm:h-[410px]"}`}
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 bg-[#0f0f12] border-b border-white/10 cursor-move">

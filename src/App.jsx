@@ -171,6 +171,17 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const onEsc = (e) => {
+      if (e.key === "Escape") {
+        setPreviewDoc(null);
+        setShowCredsModal(false);
+      }
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, []);
+
+  useEffect(() => {
     if (cliScrollRef.current) {
       cliScrollRef.current.scrollTop = cliScrollRef.current.scrollHeight;
     }
@@ -336,7 +347,7 @@ export default function App() {
 
             {/* Massive 2-tone Hero Title */}
             <div className="mt-8">
-              <h1 className="text-[clamp(3.8rem,15vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
+              <h1 className="text-[clamp(3.2rem,14vw,10.5rem)] font-medium leading-[0.88] tracking-[-0.055em]">
                 <span className="block text-fg">Vatsal</span>
                 <span className="outline-text block transition-colors duration-700 hover:text-fg">
                   Gajera
@@ -816,7 +827,7 @@ export default function App() {
                           className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(255,106,26,0.09),transparent)]"
                         />
                         <div className="relative w-full overflow-x-auto md:overflow-visible">
-                          <div className="aspect-[16/10] min-w-[420px] md:min-w-0">
+                          <div className="aspect-[16/10] min-w-[300px] sm:min-w-[400px] md:min-w-0">
                             <ProjectVisual title={proj.title} />
                           </div>
                         </div>
@@ -1090,7 +1101,7 @@ export default function App() {
               <button
                 onClick={handleCopyEmail}
                 aria-live="polite"
-                className="group relative inline-flex min-w-[240px] items-center justify-center gap-2 overflow-hidden rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-ember hover:text-white"
+                className="group relative inline-flex w-full sm:w-auto sm:min-w-[240px] items-center justify-center gap-2 overflow-hidden rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-ember hover:text-white"
               >
                 <Mail size={15} />
                 <span>{copiedEmail ? "Email copied!" : personalInfo.email}</span>
@@ -1313,38 +1324,37 @@ export default function App() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+              className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_30px_100px_rgba(0,0,0,0.75)]"
             >
-              <div className="flex items-center justify-between border-b border-line px-5 py-4">
-                <div>
-                  <h4 className="text-base font-medium text-fg">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5 sm:py-4">
+                <div className="min-w-0">
+                  <h4 className="truncate text-sm font-medium text-fg sm:text-base">
                     {previewDoc.title}
                   </h4>
-                  <p className="font-mono text-xs text-muted">
+                  <p className="truncate font-mono text-[11px] text-muted sm:text-xs">
                     {previewDoc.company} · {previewDoc.role}
                   </p>
                 </div>
                 <button
                   onClick={() => setPreviewDoc(null)}
-                  className="grid h-8 w-8 place-items-center rounded-full border border-line text-muted hover:text-fg"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors hover:border-ember/50 hover:text-fg"
                   aria-label="Close modal"
                 >
                   <X size={15} />
                 </button>
               </div>
-              <div className="p-5">
-                <div className="w-full overflow-hidden rounded-xl border border-line bg-white">
+              <div className="overflow-y-auto p-4 sm:p-5">
+                <div className="w-full overflow-hidden rounded-xl border border-line bg-bg/90">
                   {docImgError ? (
-                    <div className="p-10 text-center font-mono text-xs text-zinc-700 space-y-2">
-                      <p className="text-sm font-semibold text-zinc-900">
-                        Document not uploaded yet
+                    <div className="p-8 text-center font-mono text-xs text-muted space-y-2 sm:p-10">
+                      <p className="text-sm font-semibold text-fg">
+                        Document preview unavailable
                       </p>
                       <p>
-                        Save your file to{" "}
-                        <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-900">
+                        Expected file at{" "}
+                        <code className="rounded bg-surface px-1.5 py-0.5 text-ember-2">
                           public{previewDoc.files[currentPage]}
-                        </code>{" "}
-                        and it will load automatically.
+                        </code>
                       </p>
                     </div>
                   ) : (
@@ -1352,7 +1362,7 @@ export default function App() {
                       src={previewDoc.files[currentPage]}
                       alt={previewDoc.title}
                       onError={() => setDocImgError(true)}
-                      className="max-h-[65vh] w-full object-contain"
+                      className="max-h-[58vh] w-full object-contain sm:max-h-[65vh]"
                     />
                   )}
                 </div>
