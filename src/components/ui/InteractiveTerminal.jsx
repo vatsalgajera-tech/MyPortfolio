@@ -131,7 +131,7 @@ export default function InteractiveTerminal() {
                     <p
                       key={i}
                       className={`whitespace-pre-line ${
-                        line.startsWith(">") ? "text-[#6ee7b7]" : ""
+                        line.startsWith(">") ? "text-[#5eead4]" : ""
                       }`}
                     >
                       {line}
@@ -139,7 +139,7 @@ export default function InteractiveTerminal() {
                   ))}
                 </div>
                 <div className="mt-4 flex items-center gap-2.5 border-t border-white/10 pt-3">
-                  <span className="shrink-0 text-[#10b981]">
+                  <span className="shrink-0 text-[#14b8a6]">
                     vatsal@portfolio ~ %
                   </span>
                   <input

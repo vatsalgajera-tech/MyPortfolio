@@ -32,7 +32,7 @@ export default function ProjectVisual({ title }) {
         <path
           d="M110,150 C130,150 130,74 156,74"
           fill="none"
-          stroke="rgba(16,185,129,0.75)"
+          stroke="rgba(20,184,166,0.75)"
           strokeWidth="1.2"
           strokeDasharray="4 4"
           className="animate-dash"
@@ -40,7 +40,7 @@ export default function ProjectVisual({ title }) {
         <path
           d="M110,150 C130,150 130,150 156,150"
           fill="none"
-          stroke="rgba(16,185,129,0.75)"
+          stroke="rgba(20,184,166,0.75)"
           strokeWidth="1.2"
           strokeDasharray="4 4"
           className="animate-dash"
@@ -48,7 +48,7 @@ export default function ProjectVisual({ title }) {
         <path
           d="M110,150 C130,150 130,226 156,226"
           fill="none"
-          stroke="rgba(16,185,129,0.75)"
+          stroke="rgba(20,184,166,0.75)"
           strokeWidth="1.2"
           strokeDasharray="4 4"
           className="animate-dash"
@@ -77,8 +77,8 @@ export default function ProjectVisual({ title }) {
           width="96"
           height="40"
           rx="9"
-          fill="rgba(16,185,129,0.14)"
-          stroke="rgba(52,211,153,0.85)"
+          fill="rgba(20,184,166,0.14)"
+          stroke="rgba(45,212,191,0.85)"
         />
         <text
           x="62"
@@ -86,7 +86,7 @@ export default function ProjectVisual({ title }) {
           textAnchor="middle"
           fontSize="10"
           fontWeight="500"
-          fill="#6ee7b7"
+          fill="#5eead4"
         >
           JWT Auth
         </text>
@@ -136,7 +136,7 @@ export default function ProjectVisual({ title }) {
           height="52"
           rx="10"
           fill="rgba(18,18,22,0.96)"
-          stroke="rgba(52,211,153,0.65)"
+          stroke="rgba(45,212,191,0.65)"
         />
         <text
           x="388"
@@ -187,7 +187,7 @@ export default function ProjectVisual({ title }) {
                 return (
                   <motion.span
                     key={i}
-                    className="w-full rounded-sm bg-[#10b981]/85"
+                    className="w-full rounded-sm bg-[#14b8a6]/85"
                     initial={{ height: `${h}%` }}
                     animate={{
                       height: [`${h}%`, `${maxH}%`, `${minH}%`, `${h}%`],
@@ -302,7 +302,7 @@ export default function ProjectVisual({ title }) {
       <path
         d="M104,150 L132,150"
         fill="none"
-        stroke="rgba(16,185,129,0.75)"
+        stroke="rgba(20,184,166,0.75)"
         strokeWidth="1.2"
         strokeDasharray="4 4"
         className="animate-dash"
@@ -310,7 +310,7 @@ export default function ProjectVisual({ title }) {
       <path
         d="M234,150 C250,150 248,68 272,68"
         fill="none"
-        stroke="rgba(16,185,129,0.75)"
+        stroke="rgba(20,184,166,0.75)"
         strokeWidth="1.2"
         strokeDasharray="4 4"
         className="animate-dash"
@@ -318,7 +318,7 @@ export default function ProjectVisual({ title }) {
       <path
         d="M234,150 L272,150"
         fill="none"
-        stroke="rgba(16,185,129,0.75)"
+        stroke="rgba(20,184,166,0.75)"
         strokeWidth="1.2"
         strokeDasharray="4 4"
         className="animate-dash"
@@ -326,7 +326,7 @@ export default function ProjectVisual({ title }) {
       <path
         d="M234,150 C250,150 248,232 272,232"
         fill="none"
-        stroke="rgba(16,185,129,0.75)"
+        stroke="rgba(20,184,166,0.75)"
         strokeWidth="1.2"
         strokeDasharray="4 4"
         className="animate-dash"
@@ -360,8 +360,8 @@ export default function ProjectVisual({ title }) {
         width="102"
         height="40"
         rx="9"
-        fill="rgba(16,185,129,0.14)"
-        stroke="rgba(52,211,153,0.85)"
+        fill="rgba(20,184,166,0.14)"
+        stroke="rgba(45,212,191,0.85)"
       />
       <text
         x="183"
@@ -369,7 +369,7 @@ export default function ProjectVisual({ title }) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="500"
-        fill="#6ee7b7"
+        fill="#5eead4"
       >
         {cfg.mid.t}
       </text>
