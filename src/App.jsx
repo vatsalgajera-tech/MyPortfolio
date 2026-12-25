@@ -916,8 +916,14 @@ export default function App() {
                     </div>
                   ))}
                   <div className="border-t border-line pt-3 space-y-1.5 font-mono text-[11px] text-muted">
-                    <p>XII (Commerce) · 93.43% · 99.91 PR</p>
-                    <p>X (General) · 88.00% · 99.03 PR</p>
+                    <p>
+                      XII · 93.43% (99.91 PR) ·{" "}
+                      <span className="text-ember-2">100/100 in Statistics</span>
+                    </p>
+                    <p>
+                      X · 88.00% (99.03 PR) ·{" "}
+                      <span className="text-ember-2">96/100 in Science</span>
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1070,7 +1076,7 @@ export default function App() {
         {/* 07 — CONTACT */}
         <section
           id="contact"
-          className="section-line relative overflow-hidden py-28 md:py-40"
+          className="section-line relative overflow-hidden pt-24 pb-12 md:pt-32 md:pb-14"
         >
           <div
             aria-hidden="true"
