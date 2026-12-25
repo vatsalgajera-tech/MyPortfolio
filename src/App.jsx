@@ -851,12 +851,24 @@ export default function App() {
                 <h3 className="mt-5 text-lg font-medium">
                   Competitive Programming
                 </h3>
-                <ul className="mt-3 space-y-1.5 text-sm text-muted">
-                  {(achievements || []).slice(0, 5).map((a, idx) => (
-                    <li key={idx} className="truncate">
-                      • {typeof a === "string" ? a : a.title || a.label}
+                <ul className="mt-3 space-y-2 text-sm text-muted">
+                  {(achievements?.stats || []).map((s) => (
+                    <li
+                      key={s.label}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span>{s.label}</span>
+                      <span className="font-mono text-xs text-ember-2">
+                        {s.value}
+                      </span>
                     </li>
                   ))}
+                  {achievements?.hackathon && (
+                    <li className="pt-1 font-mono text-[11px] text-dim">
+                      • {achievements.hackathon.event} (
+                      {achievements.hackathon.edition})
+                    </li>
+                  )}
                 </ul>
               </div>
 
@@ -874,14 +886,16 @@ export default function App() {
                   Verified Certifications
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {certifications.slice(0, 6).map((c) => (
-                    <span
-                      key={c.authority || c.issuer || c.title}
-                      className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-muted"
-                    >
-                      {c.authority || c.issuer || c.title}
-                    </span>
-                  ))}
+                  {[...new Set(certifications.map((c) => c.authority))].map(
+                    (auth) => (
+                      <span
+                        key={auth}
+                        className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-muted"
+                      >
+                        {auth}
+                      </span>
+                    )
+                  )}
                 </div>
                 {badges?.length > 0 && (
                   <p className="mt-4 font-mono text-[11px] text-dim">
