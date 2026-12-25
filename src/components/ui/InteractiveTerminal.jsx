@@ -5,9 +5,9 @@ import { Terminal, X, Minimize2, Maximize2 } from "lucide-react";
 const commands = {
   help: "Available commands: about, experience, projects, skills, certifications, badges, achievements, contact, hobbies, clear, exit",
   about:
-    "Vatsal Gajera — MCA @ Dharmsinh Desai University (CGPA 8.07) | Python Developer | Full Stack Developer | Data Science Enthusiast | Rajkot, Gujarat.",
+    "Vatsal Gajera — Data Analyst Intern @ Medkart Pharmacy | MCA @ DDU (CGPA 8.07) | Python & Full-Stack Developer | Rajkot, Gujarat.",
   experience:
-    "1. Data Science Intern @ Zidio Development (Remote, 2 months) — Python, Pandas, NumPy, ML.\n2. Python Dev Intern @ Infotact Solutions (Remote, 2 months) — Django, MySQL, REST APIs.\n3. Web Dev Intern @ Creative Insight IT Academy (On-site, 1 month) — HTML, CSS, JS, Tailwind, MySQL.",
+    "1. Data Analyst Intern @ Medkart Pharmacy (Ahmedabad, On-site, Dec 2026–Present) — Data Analysis, MySQL, Python, SQL.\n2. Data Science Intern @ Zidio Development (Remote, 2 months) — Python, Pandas, NumPy, ML.\n3. Python Dev Intern @ Infotact Solutions (Remote, 2 months) — Django, MySQL, REST APIs.\n4. Web Dev Intern @ Creative Insight IT Academy (On-site, 1 month) — HTML, CSS, JS, Tailwind, MySQL.",
   projects:
     "1. PolicyKart — InsurTech Sales & Management Platform (Next.js, PostgreSQL, RBAC)\n2. VendorBridge AI — AI-Powered Procurement ERP (MERN, Odoo x KSV Hackathon)\n3. Sales Analysis Dashboard (T-SQL, Power BI, Python — 58K+ records)\n4. Ride Fare & Time Delay Prediction (Python, Scikit-Learn, Regression & Classification)\n5. Smile Face Classification (TensorFlow, Keras, CNN, Computer Vision)\n6. Nexus University — Academic Platform (MERN, live: nexusuniversity.vercel.app)",
   skills:
@@ -136,8 +136,11 @@ export default function InteractiveTerminal() {
                   <span className="text-emerald-500">➜</span>
                   <span className="text-purple-400">~</span>
                   <input
+                    id="terminal-input"
+                    name="terminal-input"
+                    aria-label="Terminal input"
                     autoFocus
-                    className="flex-1 bg-transparent border-none outline-none text-emerald-400"
+                    className="flex-1 bg-transparent border-none outline-none text-orange-400"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleCommand}

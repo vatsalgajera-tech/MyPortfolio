@@ -1,34 +1,40 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --bg-0: #fbfaf7;
-    --bg-1: #f3eee6;
-    --bg-2: #ebe4d7;
-    --txt: #171717;
-    --muted: #5f5a52;
-    --card: rgba(255, 252, 246, 0.88);
+    --bg-0: #fafafa;
+    --bg-1: #f4f4f5;
+    --bg-2: #ececef;
+    --txt: #09090b;
+    --muted: #52525b;
+    --dim: #71717a;
+    --card: rgba(255, 255, 255, 0.88);
     --card-strong: rgba(255, 255, 255, 0.96);
-    --line: rgba(23, 23, 23, 0.1);
-    --accent: #1f6f5f;
-    --accent-soft: rgba(31, 111, 95, 0.1);
+    --line: rgba(9, 9, 11, 0.1);
+    --line-strong: rgba(9, 9, 11, 0.18);
+    --accent: #ea580c;
+    --accent-2: #c2410c;
+    --accent-soft: rgba(234, 88, 12, 0.1);
+    --emerald: #059669;
   }
 
   .dark {
-    --bg-0: #151515;
-    --bg-1: #1c1a18;
-    --bg-2: #22201d;
-    --txt: #f3efe8;
-    --muted: #c9c1b7;
-    --card: rgba(29, 27, 25, 0.88);
-    --card-strong: rgba(38, 35, 32, 0.96);
-    --line: rgba(243, 239, 232, 0.11);
-    --accent: #78c4b4;
-    --accent-soft: rgba(120, 196, 180, 0.12);
+    --bg-0: #09090b;
+    --bg-1: #0b0b0e;
+    --bg-2: #0f0f12;
+    --txt: #f4f4f5;
+    --muted: #9b9ba4;
+    --dim: #5f5f68;
+    --card: rgba(15, 15, 18, 0.86);
+    --card-strong: rgba(20, 20, 24, 0.96);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --accent: #ff6a1a;
+    --accent-2: #ffb86b;
+    --accent-soft: rgba(255, 106, 26, 0.12);
+    --emerald: #00d294;
   }
 
   /* Hide all scrollbars globally — all devices */
@@ -62,15 +68,14 @@
   }
 
   body {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--txt);
-    background:
-      radial-gradient(
-        circle at top left,
-        rgba(255, 255, 255, 0.8) 0%,
-        transparent 28%
-      ),
-      linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 52%, var(--bg-2) 100%);
+    background: var(--bg-0);
+    background-image: radial-gradient(
+      ellipse 80% 50% at 15% 0%,
+      var(--accent-soft) 0%,
+      transparent 55%
+    );
     @apply antialiased;
   }
 
@@ -81,7 +86,23 @@
 
 @layer components {
   .mono {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: "Geist Mono", monospace;
+  }
+
+  .serif-accent {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-2);
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--txt) 55%, transparent 45%);
+  }
+
+  .dark .text-outline {
+    -webkit-text-stroke: 1.5px rgba(244, 244, 245, 0.45);
   }
 
   .glass-card {
@@ -187,19 +208,26 @@
   .paper-panel {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.7) 0%,
-      rgba(255, 252, 246, 0.95) 100%
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(244, 244, 245, 0.95) 100%
     );
-    border: 1px solid color-mix(in srgb, var(--line) 90%, #fff 10%);
+    border: 1px solid var(--line);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
 
   .dark .paper-panel {
-    background: linear-gradient(
-      180deg,
-      rgba(40, 37, 34, 0.95) 0%,
-      rgba(29, 27, 25, 0.98) 100%
-    );
+    background: radial-gradient(
+        circle at 0% 100%,
+        rgba(255, 106, 26, 0.1) 0%,
+        transparent 45%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(18, 18, 22, 0.96) 0%,
+        rgba(12, 12, 15, 0.98) 100%
+      );
+    border-color: var(--line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   /* ── Pixel cat ─────────────────────────────────────── */

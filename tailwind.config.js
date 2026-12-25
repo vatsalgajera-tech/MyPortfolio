@@ -7,6 +7,7 @@ export default {
       fontFamily: {
         sans: ['Geist', 'sans-serif'],
         mono: ['Geist Mono', 'monospace'],
+        serif: ['"Instrument Serif"', 'serif'],
       },
     },
   },

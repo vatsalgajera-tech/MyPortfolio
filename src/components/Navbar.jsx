@@ -1,9 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Terminal, Menu, X } from "lucide-react";
 
 export default function Navbar({ isDark, toggle }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [istTime, setIstTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      try {
+        const now = new Date();
+        const formatted = now.toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+        setIstTime(`${formatted} · IST`);
+      } catch {
+        setIstTime("IST");
+      }
+    };
+    updateTime();
+    const id = setInterval(updateTime, 30000);
+    return () => clearInterval(id);
+  }, []);
 
   const sections = [
     { label: "About", href: "#about" },
@@ -33,9 +54,17 @@ export default function Navbar({ isDark, toggle }) {
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               <a
                 href="#top"
-                className="flex-shrink-0 w-8 h-8 rounded-xl bg-[color:var(--txt)] text-[color:var(--bg-0)] flex items-center justify-center font-bold text-xs hover:scale-105 transition-transform"
+                className="flex-shrink-0 flex items-center gap-2.5 group"
               >
-                VG
+                <span className="relative w-8 h-8 rounded-full border border-[color:var(--line-strong)] bg-[color:var(--card-strong)] text-[color:var(--txt)] flex items-center justify-center font-bold text-xs group-hover:border-[color:var(--accent)] transition-colors">
+                  VG
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[color:var(--accent)] ring-2 ring-[color:var(--bg-0)]" />
+                </span>
+                {istTime && (
+                  <span className="hidden xl:inline-block mono text-[10px] text-[color:var(--muted)] tracking-wider">
+                    {istTime}
+                  </span>
+                )}
               </a>
 
               {/* Desktop nav links */}

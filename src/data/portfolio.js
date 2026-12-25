@@ -24,6 +24,23 @@ export const personalInfo = {
 
 export const experiences = [
   {
+    company: "Medkart Pharmacy",
+    companyUrl: "https://www.medkart.in/",
+    role: "Data Analyst Intern",
+    type: "Internship",
+    isCurrent: true,
+    location: "Ahmedabad, Gujarat, India · On-site",
+    period: "Dec 2026 – Present · 1 mo",
+    offerLetter: "/images/certs/Internships/Medkart-OfferLetter.jpg",
+    tech: ["Data Analysis", "MySQL", "Python", "SQL", "Excel"],
+    points: [
+      "Analyzing pharmacy retail, inventory, and sales datasets using MySQL and Python to uncover operational insights.",
+      "Writing optimized SQL queries for reporting, data extraction, and trend tracking across store operations.",
+      "Cleaning, validating, and structuring raw datasets to support accurate business dashboards and decision-making.",
+      "Collaborating with cross-functional teams to automate recurring data analysis workflows.",
+    ],
+  },
+  {
     company: "Zidio Development",
     companyUrl: "https://zidio.in/",
     role: "Data Science Intern",
@@ -127,6 +144,7 @@ export const projects = [
   {
     title: "PolicyKart",
     subtitle: "InsurTech Sales & Management Platform · Next.js + PostgreSQL",
+    impact: "3 role portals (Admin, Agent, Customer) with DB document verification & commission tracking",
     description:
       "Agent-centric insurance sales and management platform (Life, Vehicle, Health) featuring Admin, Agent, and Customer portals, eligibility-filtered policy links, database document verification, claims processing, and commission tracking.",
     tech: [
@@ -144,6 +162,7 @@ export const projects = [
   {
     title: "VendorBridge AI",
     subtitle: "AI-Powered Procurement ERP · MERN Stack · Odoo x KSV Hackathon",
+    impact: "Automated RFQ evaluation & AI vendor scoring built for Odoo x KSV Hackathon",
     description:
       "AI-powered procurement ERP with vendor management, RFQ workflows, quotation evaluation, intelligent vendor recommendations, purchase orders, invoices, and analytics dashboards.",
     tech: [
@@ -162,6 +181,7 @@ export const projects = [
   {
     title: "Sales Analysis Dashboard",
     subtitle: "Data Analysis & Visualization Project · SQL + Power BI + Python",
+    impact: "Star-schema model & DAX analytics across 58K+ AdventureWorks DW sales records",
     description:
       "Sales Analysis Dashboard built with SQL (AdventureWorks DW 2019) and Power BI — star schema data model, DAX measures, and Python-based .pbix generator across 58K+ internet sales records.",
     tech: ["Python", "Pandas", "NumPy", "Power BI", "Dashboard", "SQL"],
@@ -172,6 +192,7 @@ export const projects = [
   {
     title: "Ride Fare & Time Delay Prediction",
     subtitle: "Predictive Machine Learning Project · Python + Scikit-Learn",
+    impact: "Multi-target ML pipeline predicting fare, travel duration, and delay risk",
     description:
       "End-to-end machine learning project predicting ride fare, estimated travel time, and delay risk using regression and classification models with exploratory data analysis.",
     tech: [
@@ -190,6 +211,7 @@ export const projects = [
   {
     title: "Smile Face Classification",
     subtitle: "Deep Learning & Computer Vision · TensorFlow + Keras",
+    impact: "CNN-based binary facial expression classifier with automated preprocessing",
     description:
       "Deep learning image classification project using Convolutional Neural Networks (CNNs) to detect and classify facial images into Smile and Non-Smile categories.",
     tech: [
@@ -207,6 +229,7 @@ export const projects = [
   {
     title: "Nexus University",
     subtitle: "Full-Stack Academic Platform · MERN Stack",
+    impact: "Live deployed multi-role campus portal handling attendance, records & leaves",
     description:
       "MERN-based university management system with role-based access, attendance management, academic records, study material sharing, leave management, and secure authentication.",
     tech: [

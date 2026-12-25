@@ -136,6 +136,21 @@ function CreativeMark({ className = "" }) {
   );
 }
 
+function MedkartMark({ className = "" }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 align-middle ${className}`}
+    >
+      <span className="relative inline-flex h-3.5 w-[22px] items-center justify-center rounded-[3px] bg-gradient-to-br from-[#2563EB] to-[#0D9488]">
+        <span className="text-[9px] font-bold text-white leading-none font-sans tracking-tight">
+          MK
+        </span>
+      </span>
+      <span>Medkart Pharmacy</span>
+    </span>
+  );
+}
+
 export default function App() {
   const { isDark, toggle } = useTheme();
   const shouldAnimate = true;
@@ -151,6 +166,41 @@ export default function App() {
   const [selectedAuthority, setSelectedAuthority] = useState(null);
   const [openExp, setOpenExp] = useState(null);
   const [showSkillModal, setShowSkillModal] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [liveIstClock, setLiveIstClock] = useState("");
+  const [docImgError, setDocImgError] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const total =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(total > 0 ? Math.min(1, window.scrollY / total) : 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const tick = () => {
+      try {
+        setLiveIstClock(
+          new Date().toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          }) + " IST"
+        );
+      } catch {
+        setLiveIstClock("IST");
+      }
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
   const pointerRef = useRef(null);
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const pointerCurrentRef = useRef({ x: 0, y: 0 });
@@ -427,6 +477,10 @@ export default function App() {
         />
 
         <Navbar isDark={isDark} toggle={handleThemeToggle} />
+        <div
+          className="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-[color:var(--accent)] origin-left pointer-events-none"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
         <CommandPalette />
         <InteractiveTerminal />
 
@@ -441,33 +495,48 @@ export default function App() {
             animate={shouldAnimate ? "show" : undefined}
             className="glass-card paper-panel p-6 sm:p-8 md:p-10 relative overflow-hidden"
           >
-            <div className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-emerald-100/80 dark:bg-emerald-400/12 blur-2xl" />
-            <div className="absolute -left-10 -bottom-12 h-40 w-40 rounded-full bg-stone-200/70 dark:bg-stone-700/30 blur-2xl" />
+            <div className="relative flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-[color:var(--line)]">
+              <span className="inline-flex items-center gap-2 mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[color:var(--muted)]">
+                <span className="h-2 w-2 rounded-full bg-[color:var(--accent)] animate-pulse" />
+                Data Analyst Intern — Medkart Pharmacy
+              </span>
+              {liveIstClock && (
+                <span className="mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[color:var(--dim)]">
+                  Ahmedabad / Rajkot, India · {liveIstClock}
+                </span>
+              )}
+            </div>
 
             <div className="relative grid gap-6 sm:gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div className="order-2 lg:order-1">
-                <p className="mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[color:var(--muted)] mb-3 leading-relaxed">
-                  Data Analyst · Data Scientist · Python Developer · AI
-                  Enthusiast
+                <p className="mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[color:var(--accent-2)] mb-3 leading-relaxed">
+                  Data Analyst · Data Scientist · Python &amp; Full-Stack Dev
                 </p>
 
-                <h1 className="display-serif text-3xl sm:text-4xl md:text-6xl leading-[0.95] max-w-3xl mb-4">
-                  {typedName}
-                  <span className="inline-block h-[0.9em] w-px translate-y-1 bg-[color:var(--accent)] ml-2 animate-pulse" />
+                <h1 className="font-sans font-bold tracking-tight text-5xl sm:text-6xl md:text-7xl leading-[0.95] max-w-3xl mb-5">
+                  <span className="block text-[color:var(--txt)]">Vatsal</span>
+                  <span className="block text-outline">Gajera</span>
                 </h1>
 
                 <p className="text-sm md:text-base max-w-2xl text-[color:var(--muted)] leading-relaxed">
-                  Bridging software engineering, data science, and artificial
-                  intelligence.
+                  I turn raw datasets into clear business decisions, build predictive ML models, and ship full-stack web platforms that scale.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Magnetic strength={0.2}>
                     <a
-                      href={personalInfo.socials.email}
-                      className="mono text-xs px-4 py-2 rounded-full bg-[color:var(--txt)] text-[color:var(--bg-0)] hover:opacity-90 transition-opacity block"
+                      href="#projects"
+                      className="mono text-xs px-5 py-2.5 rounded-full bg-[color:var(--txt)] text-[color:var(--bg-0)] hover:opacity-90 transition-opacity inline-flex items-center gap-1.5 font-medium"
                     >
-                      Contact Me
+                      View work ↓
+                    </a>
+                  </Magnetic>
+                  <Magnetic strength={0.2}>
+                    <a
+                      href={personalInfo.socials.email}
+                      className="mono text-xs px-5 py-2.5 rounded-full border border-[color:var(--line-strong)] hover:border-[color:var(--accent)] hover:bg-[color:var(--accent-soft)] transition-colors block"
+                    >
+                      Get in touch
                     </a>
                   </Magnetic>
                   <Magnetic strength={0.2}>
@@ -475,9 +544,9 @@ export default function App() {
                       href={personalInfo.socials.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mono text-xs px-4 py-2 rounded-full border border-[color:var(--line)] hover:bg-[color:var(--accent-soft)] transition-colors block"
+                      className="mono text-xs px-4 py-2.5 rounded-full border border-[color:var(--line)] hover:bg-[color:var(--accent-soft)] transition-colors block"
                     >
-                      GitHub
+                      GitHub ↗
                     </a>
                   </Magnetic>
                 </div>
@@ -485,9 +554,9 @@ export default function App() {
 
               <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
                 <div className="relative w-full max-w-[240px] sm:max-w-xs">
-                  <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-white/50 via-stone-200/40 to-emerald-100/50 dark:from-white/5 dark:via-emerald-400/5 dark:to-stone-500/5 blur-2xl" />
+                  <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-orange-500/15 via-amber-500/10 to-transparent blur-2xl" />
                   <div className="relative rounded-[2rem] border border-[color:var(--line)] bg-[color:var(--card-strong)] p-3 shadow-xl">
-                    <div className="overflow-hidden rounded-[1.5rem] border border-[color:var(--line)] bg-stone-100 dark:bg-stone-900 aspect-[4/5]">
+                    <div className="overflow-hidden rounded-[1.5rem] border border-[color:var(--line)] bg-zinc-900 aspect-[4/5]">
                       <img
                         src="/images/profile3.png"
                         alt="Profile picture of Vatsal Gajera"
@@ -500,19 +569,16 @@ export default function App() {
                           Vatsal Gajera
                         </p>
                         <p className="mono text-[11px] text-[color:var(--muted)]">
-                          MCA · Dharmsinh Desai University,
+                          Data Analyst Intern @ Medkart
                         </p>
                         <p className="mono text-[11px] text-[color:var(--muted)]">
-                          Data Science & Full Stack Dev,
-                        </p>
-                        <p className="mono text-[11px] text-[color:var(--muted)]">
-                          Rajkot, Gujarat, India
+                          MCA · DDU (CGPA 8.07)
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-[color:var(--emerald)] animate-pulse" />
                         <span className="mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--muted)]">
-                          Open
+                          Active
                         </span>
                       </div>
                     </div>
@@ -520,12 +586,36 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {/* Metrics Strip */}
+            <div className="relative mt-8 pt-6 border-t border-[color:var(--line)] grid grid-cols-2 sm:grid-cols-5 gap-4">
+              {[
+                { val: "4", label: "Internships" },
+                { val: "1450+", label: "DSA Problems Solved" },
+                { val: "8.07", label: "MCA CGPA · DDU" },
+                { val: "6", label: "Flagship Projects" },
+                { val: "40+", label: "Verified Certs" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-sans font-bold text-2xl sm:text-3xl tracking-tight text-[color:var(--txt)]">
+                    {stat.val}
+                  </p>
+                  <p className="mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--muted)] mt-0.5">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
           {/* 1. About & 2. Connect Grid */}
           <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
             <Section id="about" shouldAnimate={shouldAnimate}>
-              <Label>About</Label>
+              <Label>01 — About</Label>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
+                Building software that scales,{" "}
+                <span className="serif-accent">analyzing data that matters.</span>
+              </h2>
               <div className="space-y-3">
                 {personalInfo.bio.map((p, i) => (
                   <p
@@ -535,6 +625,32 @@ export default function App() {
                     {p}
                   </p>
                 ))}
+              </div>
+              {/* whoami.yaml card */}
+              <div className="mt-5 rounded-2xl border border-[color:var(--line)] bg-[color:var(--card-strong)] p-4 mono text-xs">
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[color:var(--line)] text-[10px] text-[color:var(--muted)]">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-red-400/80" />
+                    <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                    <span className="ml-1">whoami.yaml</span>
+                  </span>
+                  <span className="text-[color:var(--emerald)]">✓ active</span>
+                </div>
+                <div className="space-y-1 text-[11px] leading-relaxed">
+                  <p>
+                    <span className="text-[color:var(--accent-2)]">role:</span>{" "}
+                    <span className="text-[color:var(--txt)]">Data Analyst Intern @ Medkart Pharmacy</span>
+                  </p>
+                  <p>
+                    <span className="text-[color:var(--accent-2)]">focus:</span>{" "}
+                    <span className="text-[color:var(--txt)]">Data Analytics · ML · Full-Stack (Next.js / MERN)</span>
+                  </p>
+                  <p>
+                    <span className="text-[color:var(--accent-2)]">education:</span>{" "}
+                    <span className="text-[color:var(--txt)]">MCA @ Dharmsinh Desai University (2025–2027)</span>
+                  </p>
+                </div>
               </div>
               {/* Social links */}
               <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-[color:var(--line)]">
@@ -580,13 +696,17 @@ export default function App() {
 
           {/* 3. Experience */}
           <Section id="experience" shouldAnimate={shouldAnimate}>
-            <Label>Experience</Label>
+            <Label>02 — Experience</Label>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-5">
+              Four internships,{" "}
+              <span className="serif-accent">one growing scope.</span>
+            </h2>
 
             <div className="space-y-3">
               {experiences.map((exp, i) => (
                 <div
                   key={i}
-                  className="border border-[color:var(--line)] rounded-[24px] bg-[color:var(--card-strong)] overflow-hidden"
+                  className="border border-[color:var(--line)] rounded-[24px] bg-[color:var(--card-strong)] overflow-hidden hover:border-[color:var(--line-strong)] transition-colors"
                 >
                   <div
                     onClick={() => setOpenExp(openExp === i ? null : i)}
@@ -594,23 +714,32 @@ export default function App() {
                   >
                     <div className="flex items-center justify-between gap-4">
                       <div className="min-w-0">
-                        <a
-                          href={exp.companyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-base font-semibold hover:opacity-70 transition-opacity inline-flex items-center"
-                        >
-                          {exp.company === "Zidio Development" ? (
-                            <ZidioMark />
-                          ) : exp.company === "Infotact Solutions" ? (
-                            <InfotactMark />
-                          ) : exp.company === "Creative Insight IT Academy" ? (
-                            <CreativeMark />
-                          ) : (
-                            exp.company
+                        <div className="flex flex-wrap items-center gap-2">
+                          <a
+                            href={exp.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-base font-semibold hover:opacity-70 transition-opacity inline-flex items-center"
+                          >
+                            {exp.company === "Medkart Pharmacy" ? (
+                              <MedkartMark />
+                            ) : exp.company === "Zidio Development" ? (
+                              <ZidioMark />
+                            ) : exp.company === "Infotact Solutions" ? (
+                              <InfotactMark />
+                            ) : exp.company === "Creative Insight IT Academy" ? (
+                              <CreativeMark />
+                            ) : (
+                              exp.company
+                            )}
+                          </a>
+                          {exp.isCurrent && (
+                            <span className="mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-[color:var(--emerald)] border border-emerald-500/30">
+                              Present
+                            </span>
                           )}
-                        </a>
+                        </div>
 
                         <p className="mono text-xs text-[color:var(--muted)] mt-1">
                           {exp.role}
@@ -637,6 +766,7 @@ export default function App() {
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setCurrentPage(0);
+                                setDocImgError(false);
                                 setPreviewDoc({
                                   title: "Offer Letter",
                                   company: exp.company,
@@ -796,15 +926,36 @@ export default function App() {
                           <div className="flex flex-col items-center gap-3">
                             {/* White certificate frame */}
                             <div className="w-full rounded-2xl overflow-hidden border border-[color:var(--line)] bg-white shadow-inner">
-                              <img
-                                src={
-                                  (previewDoc.files || [previewDoc.file])[
-                                    currentPage
-                                  ]
-                                }
-                                alt={previewDoc.title}
-                                className="w-full object-contain max-h-[65vh]"
-                              />
+                              {docImgError ? (
+                                <div className="p-8 text-center text-zinc-700 mono text-xs space-y-2">
+                                  <p className="font-semibold text-sm text-zinc-900">
+                                    Document not uploaded yet
+                                  </p>
+                                  <p>
+                                    Place the file at{" "}
+                                    <code className="px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-900">
+                                      public
+                                      {
+                                        (previewDoc.files || [
+                                          previewDoc.file,
+                                        ])[currentPage]
+                                      }
+                                    </code>{" "}
+                                    and it will appear here automatically.
+                                  </p>
+                                </div>
+                              ) : (
+                                <img
+                                  src={
+                                    (previewDoc.files || [previewDoc.file])[
+                                      currentPage
+                                    ]
+                                  }
+                                  alt={previewDoc.title}
+                                  onError={() => setDocImgError(true)}
+                                  className="w-full object-contain max-h-[65vh]"
+                                />
+                              )}
                             </div>
 
                             {/* Pagination */}
@@ -862,14 +1013,28 @@ export default function App() {
 
           {/* 4. Projects */}
           <Section id="projects" shouldAnimate={shouldAnimate}>
-            <Label>Projects</Label>
+            <Label>03 — Selected Work</Label>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-5">
+              Systems &amp; models{" "}
+              <span className="serif-accent">I&apos;ve shipped.</span>
+            </h2>
             <div className="grid md:grid-cols-2 gap-4">
               {projects.map((proj, i) => (
                 <motion.div
                   key={i}
                   whileHover={{ y: -4 }}
-                  className="rounded-[24px] border border-[color:var(--line)] bg-[color:var(--card-strong)] p-4 flex flex-col"
+                  className="rounded-[24px] border border-[color:var(--line)] hover:border-[color:var(--accent)]/40 bg-[color:var(--card-strong)] p-5 flex flex-col transition-colors"
                 >
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="mono text-[10px] tracking-[0.18em] text-[color:var(--accent-2)]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {proj.links.live && (
+                      <span className="mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-[color:var(--emerald)] border border-emerald-500/25">
+                        LIVE
+                      </span>
+                    )}
+                  </div>
                   <div className="mb-1">
                     <p className="text-base font-semibold">{proj.title}</p>
                     <p className="mono text-xs text-[color:var(--muted)]">
@@ -879,6 +1044,16 @@ export default function App() {
                   <p className="text-sm text-[color:var(--muted)] leading-relaxed mt-2 mb-3">
                     {proj.description}
                   </p>
+                  {proj.impact && (
+                    <div className="mb-3 rounded-xl border border-[color:var(--line)] bg-[color:var(--accent-soft)]/50 px-3 py-2">
+                      <p className="mono text-[10px] uppercase tracking-[0.15em] text-[color:var(--accent-2)] mb-0.5">
+                        Impact
+                      </p>
+                      <p className="text-xs text-[color:var(--txt)] leading-snug">
+                        {proj.impact}
+                      </p>
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {proj.tech.map((t) => (
                       <span key={t} className="tag">
