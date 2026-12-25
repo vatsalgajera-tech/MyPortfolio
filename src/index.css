@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --bg-0: #09090b;
-    --bg-1: #0b0b0e;
-    --bg-2: #0f0f12;
-    --surface: #0f0f12;
+    --bg-0: #000000;
+    --bg-1: #040405;
+    --bg-2: #08080a;
+    --surface: #0a0a0c;
     --txt: #f4f4f5;
     --muted: #a1a1aa;
     --dim: #71717a;
@@ -54,12 +54,7 @@
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--txt);
-    background: var(--bg-0);
-    background-image: radial-gradient(
-      ellipse 80% 50% at 15% 0%,
-      var(--accent-soft) 0%,
-      transparent 55%
-    );
+    background-color: #000000;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
