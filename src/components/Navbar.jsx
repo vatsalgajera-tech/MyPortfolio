@@ -175,7 +175,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[95] flex flex-col justify-between bg-bg/98 px-6 pb-8 pt-4 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-[95] flex flex-col justify-between bg-[#09090b]/75 px-6 pb-8 pt-4 backdrop-blur-2xl md:hidden"
           >
             {/* Top row: VG monogram + Close button */}
             <div className="flex items-center justify-between">
