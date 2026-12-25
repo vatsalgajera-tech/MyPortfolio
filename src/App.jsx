@@ -30,6 +30,7 @@ import TechMarquee from "./components/ui/TechMarquee";
 import ProjectVisual from "./components/ProjectVisual";
 import HeroCanvas from "./components/ui/HeroCanvas";
 import CountUp from "./components/ui/CountUp";
+import CustomCursor from "./components/ui/CustomCursor";
 
 const inlineCliCommands = {
   help: "Available: about, experience, projects, skills, contact, clear, sudo",
@@ -83,6 +84,9 @@ export default function App() {
 
   // Experience & Document Modal state
   const [activeExpIdx, setActiveExpIdx] = useState(0);
+  const [expProgress, setExpProgress] = useState(0);
+  const expTimelineRef = useRef(null);
+  const expCardRefs = useRef([]);
   const [previewDoc, setPreviewDoc] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [docImgError, setDocImgError] = useState(false);
@@ -101,6 +105,29 @@ export default function App() {
       const total =
         document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(total > 0 ? Math.min(1, window.scrollY / total) : 0);
+
+      if (expTimelineRef.current) {
+        const rect = expTimelineRef.current.getBoundingClientRect();
+        const triggerY = window.innerHeight * 0.45;
+        const progress = Math.max(
+          0,
+          Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height))
+        );
+        setExpProgress(progress);
+
+        let closestIdx = 0;
+        let minDiff = Infinity;
+        expCardRefs.current.forEach((el, idx) => {
+          if (!el) return;
+          const cardTop = el.getBoundingClientRect().top;
+          const diff = Math.abs(cardTop - window.innerHeight * 0.35);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closestIdx = idx;
+          }
+        });
+        setActiveExpIdx(closestIdx);
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -249,6 +276,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-bg text-fg selection:bg-ember selection:text-white">
+      <CustomCursor />
       {/* Top Scroll Progress Bar */}
       <div
         aria-hidden="true"
@@ -516,7 +544,13 @@ export default function App() {
                     {experiences.map((exp, idx) => (
                       <li
                         key={exp.company}
-                        onClick={() => setActiveExpIdx(idx)}
+                        onClick={() => {
+                          setActiveExpIdx(idx);
+                          expCardRefs.current[idx]?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center",
+                          });
+                        }}
                         className="relative flex cursor-pointer gap-4 py-2.5 pl-6"
                       >
                         <span
@@ -545,30 +579,43 @@ export default function App() {
               </aside>
 
               {/* Right detailed timeline */}
-              <div className="relative lg:col-span-8">
+              <div ref={expTimelineRef} className="relative lg:col-span-8">
                 <span
                   className="absolute left-[7px] top-3 bottom-3 w-px bg-line"
                   aria-hidden="true"
                 />
+                <span
+                  className="absolute left-[7px] top-3 bottom-3 w-[2px] -ml-[0.5px] origin-top bg-ember transition-transform duration-150"
+                  aria-hidden="true"
+                  style={{ transform: `scaleY(${expProgress})` }}
+                />
                 <ol className="space-y-6 md:space-y-8">
-                  {experiences.map((exp, i) => (
-                    <li key={exp.company} className="relative pl-9 md:pl-12">
-                      <span
-                        className={`absolute left-0 top-8 grid h-[15px] w-[15px] place-items-center rounded-full border-2 bg-bg ${
-                          exp.isCurrent ? "border-ember" : "border-line-strong"
-                        }`}
-                        aria-hidden="true"
+                  {experiences.map((exp, i) => {
+                    const isActive = activeExpIdx === i;
+                    return (
+                      <li
+                        key={exp.company}
+                        ref={(el) => (expCardRefs.current[i] = el)}
+                        className="relative pl-9 md:pl-12"
                       >
-                        {exp.isCurrent && (
-                          <span className="h-[5px] w-[5px] rounded-full bg-ember" />
-                        )}
-                      </span>
+                        <span
+                          className={`absolute left-0 top-8 grid h-[15px] w-[15px] place-items-center rounded-full border-2 bg-bg transition-colors duration-300 ${
+                            isActive ? "border-ember" : "border-line-strong"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <span
+                            className={`h-[5px] w-[5px] rounded-full bg-ember transition-opacity duration-300 ${
+                              isActive ? "opacity-100" : "opacity-0"
+                            }`}
+                          />
+                        </span>
 
-                      <article
-                        className={`rounded-2xl border bg-surface p-6 transition-colors duration-500 md:p-8 ${
-                          exp.isCurrent ? "border-ember/40" : "border-line"
-                        }`}
-                      >
+                        <article
+                          className={`rounded-2xl border bg-surface p-6 transition-colors duration-500 md:p-8 ${
+                            isActive ? "border-ember/40" : "border-line"
+                          }`}
+                        >
                         <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                           <div>
                             <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.02em] md:text-3xl">
@@ -665,7 +712,8 @@ export default function App() {
                         )}
                       </article>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ol>
               </div>
             </div>

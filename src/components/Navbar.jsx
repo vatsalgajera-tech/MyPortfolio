@@ -60,10 +60,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[80] transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[80] transition-all duration-300 ${
         scrolled
-          ? "bg-bg/85 backdrop-blur-md border-b border-line/80"
-          : "bg-bg/40 backdrop-blur-sm border-b border-transparent"
+          ? "bg-gradient-to-b from-bg/95 via-bg/80 to-transparent backdrop-blur-md"
+          : "bg-gradient-to-b from-bg/70 to-transparent backdrop-blur-sm"
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-4">
