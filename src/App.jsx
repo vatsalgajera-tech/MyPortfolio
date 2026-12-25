@@ -404,7 +404,7 @@ export default function App() {
               {[
                 { n: 1450, s: "+", d: 0, l: "DSA problems" },
                 { n: 1783, s: "", d: 0, l: "CodeChef rating" },
-                { n: 5, s: "★", d: 0, l: "HackerRank · Python, Java, SQL" },
+                { n: 5, s: "★", d: 0, l: "HackerRank · Python, SQL" },
                 { n: 6, s: "", d: 0, l: "Projects" },
                 { n: 8.03, s: "", d: 2, l: "MCA CGPA" },
               ].map((stat) => (
@@ -572,17 +572,15 @@ export default function App() {
                         className="relative flex cursor-pointer gap-4 py-2.5 pl-6"
                       >
                         <span
-                          className={`absolute left-0 top-[15px] h-[11px] w-[11px] rounded-full border-2 bg-surface transition-colors ${
-                            activeExpIdx === idx
+                          className={`absolute left-0 top-[15px] h-[11px] w-[11px] rounded-full border-2 bg-surface transition-colors ${activeExpIdx === idx
                               ? "border-ember"
                               : "border-line-strong"
-                          }`}
+                            }`}
                         />
                         <div className="flex-1">
                           <div
-                            className={`text-sm font-medium transition-colors ${
-                              activeExpIdx === idx ? "text-fg" : "text-muted"
-                            }`}
+                            className={`text-sm font-medium transition-colors ${activeExpIdx === idx ? "text-fg" : "text-muted"
+                              }`}
                           >
                             {exp.company}
                           </div>
@@ -618,119 +616,116 @@ export default function App() {
                         className="relative pl-9 md:pl-12"
                       >
                         <span
-                          className={`absolute left-0 top-8 grid h-[15px] w-[15px] place-items-center rounded-full border-2 bg-bg transition-colors duration-300 ${
-                            isActive ? "border-ember" : "border-line-strong"
-                          }`}
+                          className={`absolute left-0 top-8 grid h-[15px] w-[15px] place-items-center rounded-full border-2 bg-bg transition-colors duration-300 ${isActive ? "border-ember" : "border-line-strong"
+                            }`}
                           aria-hidden="true"
                         >
                           <span
-                            className={`h-[5px] w-[5px] rounded-full bg-ember transition-opacity duration-300 ${
-                              isActive ? "opacity-100" : "opacity-0"
-                            }`}
+                            className={`h-[5px] w-[5px] rounded-full bg-ember transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0"
+                              }`}
                           />
                         </span>
 
                         <article
-                          className={`rounded-2xl border bg-surface p-6 transition-colors duration-500 md:p-8 ${
-                            isActive ? "border-ember/40" : "border-line"
-                          }`}
+                          className={`rounded-2xl border bg-surface p-6 transition-colors duration-500 md:p-8 ${isActive ? "border-ember/40" : "border-line"
+                            }`}
                         >
-                        <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-                          <div className="min-w-0">
-                            <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.02em] md:text-3xl">
-                              {exp.role}
-                              {exp.isCurrent && (
-                                <span className="rounded-full border border-ember/50 bg-ember/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ember-2">
-                                  Present
-                                </span>
-                              )}
-                            </h3>
-                            <a
-                              href={exp.companyUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-1 inline-flex items-center gap-1 text-sm text-ember-2 hover:underline"
-                            >
-                              {exp.company}
-                              <ArrowUpRight size={13} />
-                            </a>
-                          </div>
-
-                          <div className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted text-left sm:text-right">
-                            <div>{exp.period}</div>
-                            <div className="mt-0.5 text-dim">{exp.location}</div>
-                          </div>
-                        </header>
-
-                        <div className="mt-6 space-y-3">
-                          {exp.summary && (
-                            <p className="text-muted">{exp.summary}</p>
-                          )}
-                          {exp.points.map((pt, pIdx) => (
-                            <p
-                              key={pIdx}
-                              className="flex gap-3 text-[15px] leading-relaxed text-fg/85"
-                            >
-                              <span
-                                className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-ember"
-                                aria-hidden="true"
-                              />
-                              <span>{pt}</span>
-                            </p>
-                          ))}
-                        </div>
-
-                        <ul className="mt-6 flex flex-wrap gap-2">
-                          {exp.tech.map((t) => (
-                            <li
-                              key={t}
-                              className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted"
-                            >
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-
-                        {/* Certificate Buttons (Offer letters kept private) */}
-                        {(exp.trainingCertificate ||
-                          exp.internshipCertificate) && (
-                          <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
-                            {exp.trainingCertificate && (
-                              <button
-                                onClick={() =>
-                                  openDocument(
-                                    "Training Certificate",
-                                    exp.company,
-                                    exp.role,
-                                    exp.trainingCertificate
-                                  )
-                                }
-                                className="cert-btn"
+                          <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                            <div className="min-w-0">
+                              <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.02em] md:text-3xl">
+                                {exp.role}
+                                {exp.isCurrent && (
+                                  <span className="rounded-full border border-ember/50 bg-ember/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ember-2">
+                                    Present
+                                  </span>
+                                )}
+                              </h3>
+                              <a
+                                href={exp.companyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-1 inline-flex items-center gap-1 text-sm text-ember-2 hover:underline"
                               >
-                                <span className="cert-btn-dot" />
-                                Training
-                              </button>
+                                {exp.company}
+                                <ArrowUpRight size={13} />
+                              </a>
+                            </div>
+
+                            <div className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted text-left sm:text-right">
+                              <div>{exp.period}</div>
+                              <div className="mt-0.5 text-dim">{exp.location}</div>
+                            </div>
+                          </header>
+
+                          <div className="mt-6 space-y-3">
+                            {exp.summary && (
+                              <p className="text-muted">{exp.summary}</p>
                             )}
-                            {exp.internshipCertificate && (
-                              <button
-                                onClick={() =>
-                                  openDocument(
-                                    "Internship Certificate",
-                                    exp.company,
-                                    exp.role,
-                                    exp.internshipCertificate
-                                  )
-                                }
-                                className="cert-btn"
+                            {exp.points.map((pt, pIdx) => (
+                              <p
+                                key={pIdx}
+                                className="flex gap-3 text-[15px] leading-relaxed text-fg/85"
                               >
-                                <span className="cert-btn-dot" />
-                                Certificate
-                              </button>
-                            )}
+                                <span
+                                  className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-ember"
+                                  aria-hidden="true"
+                                />
+                                <span>{pt}</span>
+                              </p>
+                            ))}
                           </div>
-                        )}
-                      </article>
-                    </li>
+
+                          <ul className="mt-6 flex flex-wrap gap-2">
+                            {exp.tech.map((t) => (
+                              <li
+                                key={t}
+                                className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted"
+                              >
+                                {t}
+                              </li>
+                            ))}
+                          </ul>
+
+                          {/* Certificate Buttons (Offer letters kept private) */}
+                          {(exp.trainingCertificate ||
+                            exp.internshipCertificate) && (
+                              <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
+                                {exp.trainingCertificate && (
+                                  <button
+                                    onClick={() =>
+                                      openDocument(
+                                        "Training Certificate",
+                                        exp.company,
+                                        exp.role,
+                                        exp.trainingCertificate
+                                      )
+                                    }
+                                    className="cert-btn"
+                                  >
+                                    <span className="cert-btn-dot" />
+                                    Training
+                                  </button>
+                                )}
+                                {exp.internshipCertificate && (
+                                  <button
+                                    onClick={() =>
+                                      openDocument(
+                                        "Internship Certificate",
+                                        exp.company,
+                                        exp.role,
+                                        exp.internshipCertificate
+                                      )
+                                    }
+                                    className="cert-btn"
+                                  >
+                                    <span className="cert-btn-dot" />
+                                    Certificate
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                        </article>
+                      </li>
                     );
                   })}
                 </ol>
@@ -1216,22 +1211,20 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setCredsTab("certs")}
-                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
-                      credsTab === "certs"
+                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${credsTab === "certs"
                         ? "bg-ember text-white"
                         : "border border-line text-muted hover:text-fg"
-                    }`}
+                      }`}
                   >
                     Certifications ({certifications.length})
                   </button>
                   <button
                     type="button"
                     onClick={() => setCredsTab("badges")}
-                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
-                      credsTab === "badges"
+                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${credsTab === "badges"
                         ? "bg-ember text-white"
                         : "border border-line text-muted hover:text-fg"
-                    }`}
+                      }`}
                   >
                     Badges ({badges.length})
                   </button>
@@ -1249,57 +1242,57 @@ export default function App() {
               <div className="grid gap-3 overflow-y-auto p-6 sm:grid-cols-2 lg:grid-cols-3">
                 {credsTab === "certs"
                   ? certifications.map((c, idx) => (
-                      <button
-                        key={`cert-${idx}`}
-                        type="button"
-                        onClick={() =>
-                          openDocument(c.name, c.authority, c.year, c.image)
-                        }
-                        className="group flex flex-col justify-between rounded-xl border border-line bg-bg/70 p-4 text-left transition-colors hover:border-ember/60 hover:bg-ember/5"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ember-2">
-                            <span>{c.authority}</span>
-                            <span className="text-muted">{c.year}</span>
-                          </div>
-                          <p className="mt-2 text-sm font-medium text-fg group-hover:text-white">
-                            {c.name}
+                    <button
+                      key={`cert-${idx}`}
+                      type="button"
+                      onClick={() =>
+                        openDocument(c.name, c.authority, c.year, c.image)
+                      }
+                      className="group flex flex-col justify-between rounded-xl border border-line bg-bg/70 p-4 text-left transition-colors hover:border-ember/60 hover:bg-ember/5"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ember-2">
+                          <span>{c.authority}</span>
+                          <span className="text-muted">{c.year}</span>
+                        </div>
+                        <p className="mt-2 text-sm font-medium text-fg group-hover:text-white">
+                          {c.name}
+                        </p>
+                      </div>
+                      <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] text-muted group-hover:text-ember-2">
+                        View certificate <ArrowUpRight size={12} />
+                      </span>
+                    </button>
+                  ))
+                  : badges.map((b, idx) => (
+                    <button
+                      key={`badge-${idx}`}
+                      type="button"
+                      onClick={() =>
+                        openDocument(b.name, b.issuer, b.year, b.image)
+                      }
+                      className="group flex flex-col justify-between rounded-xl border border-line bg-bg/70 p-4 text-left transition-colors hover:border-ember/60 hover:bg-ember/5"
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={b.image}
+                          alt={b.name}
+                          className="h-11 w-11 shrink-0 rounded-lg border border-line bg-white/5 object-contain p-1"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-ember-2">
+                            {b.issuer}
+                          </p>
+                          <p className="mt-0.5 text-sm font-medium text-fg line-clamp-2">
+                            {b.name}
                           </p>
                         </div>
-                        <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] text-muted group-hover:text-ember-2">
-                          View certificate <ArrowUpRight size={12} />
-                        </span>
-                      </button>
-                    ))
-                  : badges.map((b, idx) => (
-                      <button
-                        key={`badge-${idx}`}
-                        type="button"
-                        onClick={() =>
-                          openDocument(b.name, b.issuer, b.year, b.image)
-                        }
-                        className="group flex flex-col justify-between rounded-xl border border-line bg-bg/70 p-4 text-left transition-colors hover:border-ember/60 hover:bg-ember/5"
-                      >
-                        <div className="flex items-center gap-3">
-                          <img
-                            src={b.image}
-                            alt={b.name}
-                            className="h-11 w-11 shrink-0 rounded-lg border border-line bg-white/5 object-contain p-1"
-                          />
-                          <div className="min-w-0">
-                            <p className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-ember-2">
-                              {b.issuer}
-                            </p>
-                            <p className="mt-0.5 text-sm font-medium text-fg line-clamp-2">
-                              {b.name}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] text-muted group-hover:text-ember-2">
-                          View badge <ArrowUpRight size={12} />
-                        </span>
-                      </button>
-                    ))}
+                      </div>
+                      <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] text-muted group-hover:text-ember-2">
+                        View badge <ArrowUpRight size={12} />
+                      </span>
+                    </button>
+                  ))}
               </div>
             </motion.div>
           </motion.div>
