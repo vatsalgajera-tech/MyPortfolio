@@ -42,7 +42,7 @@ export default function TechMarquee() {
               className="flex items-center gap-10 whitespace-nowrap text-4xl font-medium tracking-[-0.03em] text-fg md:text-6xl"
             >
               {item}
-              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#8b5cf6]" />
+              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#3b82f6]" />
             </span>
           ))}
         </div>
@@ -60,7 +60,7 @@ export default function TechMarquee() {
               className="flex items-center gap-10 whitespace-nowrap outline-text text-4xl font-medium tracking-[-0.03em] md:text-6xl"
             >
               {item}
-              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#8b5cf6]" />
+              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#3b82f6]" />
             </span>
           ))}
         </div>
