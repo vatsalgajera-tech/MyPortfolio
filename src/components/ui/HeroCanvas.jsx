@@ -8,59 +8,141 @@ export default function HeroCanvas() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     let animId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
 
-    const onResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener("resize", onResize);
+    resize();
+    window.addEventListener("resize", resize);
 
-    const count = Math.min(55, Math.floor((width * height) / 22000));
+    const isMobile = width < 640;
+    const count = isMobile
+      ? 24
+      : Math.min(52, Math.max(30, Math.floor((width * height) / 26000)));
+    const maxDist = isMobile ? 145 : 165;
+
     const nodes = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: i % 5 === 0 ? 2.2 : 1.3,
-      ember: i % 4 === 0,
+      vx: (Math.random() - 0.5) * 0.32,
+      vy: (Math.random() - 0.5) * 0.32,
+      r: i % 4 === 0 ? 2.2 : 1.4,
+      isEmber: i % 4 === 0,
+      hasHalo: i % 6 === 0,
+    }));
+
+    // Traveling orange signal pulses along neuron edges
+    const pulses = Array.from({ length: isMobile ? 5 : 10 }, (_, idx) => ({
+      from: idx % count,
+      to: (idx * 3 + 1) % count,
+      t: Math.random(),
+      speed: 0.004 + Math.random() * 0.005,
     }));
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
+      // Update node positions
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < -20) n.x = width + 20;
+        if (n.x > width + 20) n.x = -20;
+        if (n.y < -20) n.y = height + 20;
+        if (n.y > height + 20) n.y = -20;
+      }
+
+      // Draw neuron connections
+      const activeEdges = [];
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 130) {
+          if (dist < maxDist) {
+            const alpha = 1 - dist / maxDist;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
             ctx.strokeStyle =
-              a.ember || b.ember
-                ? `rgba(255, 106, 26, ${(1 - dist / 130) * 0.22})`
-                : `rgba(244, 244, 245, ${(1 - dist / 130) * 0.1})`;
-            ctx.lineWidth = 0.8;
+              a.isEmber || b.isEmber
+                ? `rgba(255, 106, 26, ${alpha * 0.28})`
+                : `rgba(244, 244, 245, ${alpha * 0.14})`;
+            ctx.lineWidth = 0.9;
             ctx.stroke();
+            activeEdges.push([i, j]);
           }
+        }
+      }
+
+      // Draw traveling orange signal dots moving along neuron paths
+      for (let p = 0; p < pulses.length; p++) {
+        const pulse = pulses[p];
+        const a = nodes[pulse.from];
+        const b = nodes[pulse.to];
+        const dist = Math.hypot(b.x - a.x, b.y - a.y);
+
+        if (dist > maxDist * 1.25 || pulse.t >= 1) {
+          if (activeEdges.length > 0) {
+            const edge =
+              activeEdges[Math.floor(Math.random() * activeEdges.length)];
+            pulse.from = edge[0];
+            pulse.to = edge[1];
+            pulse.t = 0;
+          }
+        } else {
+          pulse.t += pulse.speed;
+          const px = a.x + (b.x - a.x) * pulse.t;
+          const py = a.y + (b.y - a.y) * pulse.t;
+
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, 10);
+          grad.addColorStop(0, "rgba(255, 184, 107, 0.9)");
+          grad.addColorStop(0.4, "rgba(255, 106, 26, 0.45)");
+          grad.addColorStop(1, "rgba(255, 106, 26, 0)");
+          ctx.beginPath();
+          ctx.arc(px, py, 10, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(px, py, 2, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffb86b";
+          ctx.fill();
+        }
+      }
+
+      // Draw nodes + soft ember halos
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.hasHalo) {
+          const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 22);
+          halo.addColorStop(0, "rgba(255, 106, 26, 0.36)");
+          halo.addColorStop(0.5, "rgba(255, 106, 26, 0.1)");
+          halo.addColorStop(1, "rgba(255, 106, 26, 0)");
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 22, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
         }
 
         ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = a.ember
-          ? "rgba(255, 138, 70, 0.85)"
-          : "rgba(244, 244, 245, 0.45)";
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.isEmber
+          ? "rgba(255, 138, 70, 0.9)"
+          : "rgba(244, 244, 245, 0.55)";
         ctx.fill();
       }
 
@@ -70,13 +152,13 @@ export default function HeroCanvas() {
     draw();
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 opacity-35"
+      className="pointer-events-none fixed inset-0 z-0 opacity-85"
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="h-full w-full" />

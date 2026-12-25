@@ -323,7 +323,7 @@ export default function App() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full bg-ember/10 blur-[140px]"
+            className="pointer-events-none absolute -left-32 top-1/3 h-[420px] w-[420px] rounded-full bg-ember/15 blur-[130px]"
           />
 
           <motion.div
@@ -346,7 +346,7 @@ export default function App() {
 
             {/* Massive 2-tone Hero Title */}
             <div className="mt-8">
-              <h1 className="text-[clamp(3.2rem,14vw,10.5rem)] font-medium leading-[0.88] tracking-[-0.055em]">
+              <h1 className="text-[clamp(3.8rem,16vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.055em]">
                 <span className="block text-fg">Vatsal</span>
                 <span className="outline-text block transition-colors duration-700 hover:text-fg">
                   Gajera
