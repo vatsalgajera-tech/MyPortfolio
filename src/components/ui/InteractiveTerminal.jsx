@@ -5,7 +5,7 @@ import { Terminal, X, Minimize2, Maximize2 } from "lucide-react";
 const commands = {
   help: "Available commands: about, experience, projects, skills, certifications, badges, achievements, contact, hobbies, clear, exit",
   about:
-    "Vatsal Gajera — Data Analyst Intern @ Medkart Pharmacy | MCA @ DDU (CGPA 8.07) | Python & Full-Stack Developer | Rajkot, Gujarat.",
+    "Vatsal Gajera — Data Analyst Intern @ Medkart Pharmacy | MCA @ DDU (CGPA 8.07) | Python & Full-Stack Developer | Ahmedabad, Gujarat.",
   experience:
     "1. Data Analyst Intern @ Medkart Pharmacy (Ahmedabad, On-site, Dec 2026–Present) — Data Analysis, MySQL, Python, SQL.\n2. Data Science Intern @ Zidio Development (Remote, 2 months) — Python, Pandas, NumPy, ML.\n3. Python Dev Intern @ Infotact Solutions (Remote, 2 months) — Django, MySQL, REST APIs.\n4. Web Dev Intern @ Creative Insight IT Academy (On-site, 1 month) — HTML, CSS, JS, Tailwind, MySQL.",
   projects:

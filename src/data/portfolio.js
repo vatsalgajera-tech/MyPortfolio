@@ -7,7 +7,7 @@ export const personalInfo = {
   ],
   email: "vatsalgajera.tech@gmail.com",
   phone: "+91 9723140922",
-  location: "Rajkot, Gujarat, India",
+  location: "Ahmedabad, Gujarat, India",
   socials: {
     github: "https://github.com/vatsalgajera-tech",
     linkedin: "https://www.linkedin.com/in/vatsalgajera/",

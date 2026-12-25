@@ -29,6 +29,8 @@ import CommandPalette from "./components/ui/CommandPalette";
 import InteractiveTerminal from "./components/ui/InteractiveTerminal";
 import TechMarquee from "./components/ui/TechMarquee";
 import ProjectVisual from "./components/ProjectVisual";
+import HeroCanvas from "./components/ui/HeroCanvas";
+import CountUp from "./components/ui/CountUp";
 
 const inlineCliCommands = {
   help: "Available: about, experience, projects, skills, contact, clear, sudo",
@@ -46,7 +48,13 @@ const inlineCliCommands = {
 
 function SectionHeader({ num, label, title, italic }) {
   return (
-    <div className="mb-14 md:mb-20">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className="mb-14 md:mb-20"
+    >
       <div className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-muted">
         <span className="text-ember">{num}</span>
         <span className="h-px w-8 bg-line-strong" />
@@ -58,7 +66,7 @@ function SectionHeader({ num, label, title, italic }) {
           {italic}
         </span>
       </h2>
-    </div>
+    </motion.div>
   );
 }
 
@@ -221,6 +229,7 @@ export default function App() {
       <main id="top" className="flex-1">
         {/* HERO */}
         <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
+          <HeroCanvas />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-bg to-transparent"
@@ -230,7 +239,12 @@ export default function App() {
             className="pointer-events-none absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full bg-ember/10 blur-[140px]"
           />
 
-          <div className="container-x relative flex flex-1 flex-col justify-end pb-10 pt-28 sm:pb-12 lg:pt-32">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="container-x relative flex flex-1 flex-col justify-end pb-10 pt-28 sm:pb-12 lg:pt-32"
+          >
             {/* Eyebrow */}
             <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
               <span className="flex items-center gap-2.5">
@@ -239,7 +253,7 @@ export default function App() {
                 <span className="hidden sm:inline">— Medkart Pharmacy</span>
               </span>
               <span className="hidden md:inline">
-                Ahmedabad / Rajkot, India · {liveIstClock || "--:--:--"} IST
+                Ahmedabad, Gujarat, India · {liveIstClock || "--:--:--"} IST
               </span>
             </div>
 
@@ -335,23 +349,27 @@ export default function App() {
             {/* KPI Metrics Strip */}
             <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
               {[
-                { v: "4", l: "Internships" },
-                { v: "1450+", l: "DSA problems solved" },
-                { v: "8.07", l: "MCA CGPA · DDU" },
-                { v: "6", l: "Flagship projects" },
-                { v: "40+", l: "Verified certifications" },
+                { n: 4, s: "", d: 0, l: "Internships" },
+                { n: 1450, s: "+", d: 0, l: "DSA problems solved" },
+                { n: 8.07, s: "", d: 2, l: "MCA CGPA · DDU" },
+                { n: 6, s: "", d: 0, l: "Flagship projects" },
+                { n: 40, s: "+", d: 0, l: "Verified certifications" },
               ].map((stat) => (
                 <div key={stat.l} className="flex flex-col gap-1.5">
                   <dt className="order-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
                     {stat.l}
                   </dt>
                   <dd className="order-1 text-4xl font-medium tabular-nums tracking-[-0.04em] md:text-5xl">
-                    {stat.v}
+                    <CountUp
+                      target={stat.n}
+                      suffix={stat.s}
+                      decimals={stat.d}
+                    />
                   </dd>
                 </div>
               ))}
             </dl>
-          </div>
+          </motion.div>
         </section>
 
         {/* DUAL-ROW MARQUEE */}
@@ -420,7 +438,7 @@ export default function App() {
                     <div className="grid grid-cols-[100px_1fr] gap-3">
                       <dt className="text-ember-2">based_in:</dt>
                       <dd className="text-fg/90">
-                        Ahmedabad / Rajkot · {liveIstClock || "--:--:--"} IST
+                        Ahmedabad · {liveIstClock || "--:--:--"} IST
                       </dd>
                     </div>
                     <div className="grid grid-cols-[100px_1fr] gap-3">
@@ -770,10 +788,15 @@ export default function App() {
             />
 
             <div className="grid gap-4 md:grid-cols-2">
-              {stackCards.map((card) => (
-                <div
+              {stackCards.map((card, idx) => (
+                <motion.div
                   key={card.num}
-                  className="h-full rounded-2xl border border-line bg-surface p-7 md:p-8"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  whileHover={{ y: -3 }}
+                  className="h-full rounded-2xl border border-line bg-surface p-7 md:p-8 transition-colors hover:border-ember/40"
                 >
                   <div className="flex items-baseline justify-between">
                     <h3 className="text-xl font-medium tracking-[-0.01em] md:text-2xl">
@@ -796,7 +819,7 @@ export default function App() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -873,7 +896,11 @@ export default function App() {
               </div>
 
               {/* Certifications & Badges Card */}
-              <div className="rounded-2xl border border-line bg-surface p-7">
+              <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-7">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-fg/[0.06] to-transparent animate-shimmer"
+                />
                 <div className="flex items-start justify-between">
                   <span className="grid h-11 w-11 place-items-center rounded-xl border border-ember/40 bg-ember/10 text-ember-2">
                     <ShieldCheck size={20} />
@@ -1040,7 +1067,7 @@ export default function App() {
                   Based in
                 </dt>
                 <dd className="mt-2 text-fg">
-                  Ahmedabad / Rajkot, Gujarat, India
+                  Ahmedabad, Gujarat, India
                   <span className="block text-sm text-muted">
                     {liveIstClock || "--:--:--"} IST (UTC+5:30)
                   </span>
@@ -1166,6 +1193,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      <div className="grain" aria-hidden="true" />
       <Analytics />
     </div>
   );
