@@ -46,6 +46,21 @@ const inlineCliCommands = {
   sudo: "vatsal is not in the sudoers file. This incident will be reported. 😄",
 };
 
+function getTotalExperienceLabel() {
+  const now = new Date();
+  const medkartMonths = Math.max(
+    1,
+    (now.getFullYear() - 2026) * 12 + (now.getMonth() - 11) + 1
+  );
+  const totalMonths = medkartMonths + 2 + 2 + 1;
+  if (totalMonths < 12) return `${totalMonths} mos`;
+  const yrs = Math.floor(totalMonths / 12);
+  const mos = totalMonths % 12;
+  return mos > 0
+    ? `${yrs} ${yrs === 1 ? "yr" : "yrs"} ${mos} ${mos === 1 ? "mo" : "mos"}`
+    : `${yrs} ${yrs === 1 ? "yr" : "yrs"}`;
+}
+
 function SectionHeader({ num, label, title, italic, subtitle }) {
   return (
     <motion.div
@@ -385,10 +400,11 @@ export default function App() {
             </div>
 
             {/* KPI Metrics Strip */}
-            <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-4">
+            <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
               {[
                 { n: 1450, s: "+", d: 0, l: "DSA problems" },
                 { n: 1783, s: "", d: 0, l: "CodeChef rating" },
+                { n: 5, s: "★", d: 0, l: "HackerRank · Python, Java, SQL" },
                 { n: 6, s: "", d: 0, l: "Projects" },
                 { n: 8.03, s: "", d: 2, l: "MCA CGPA" },
               ].map((stat) => (
@@ -527,14 +543,16 @@ export default function App() {
                 <div className="lg:sticky lg:top-28 rounded-2xl border border-line bg-surface p-6 md:p-7">
                   <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.28em] text-muted">
                     <span>Timeline</span>
-                    <span className="text-ember-2">4 Roles</span>
+                    <span className="text-ember-2">
+                      {getTotalExperienceLabel()}
+                    </span>
                   </div>
                   <h3 className="mt-3 text-2xl font-medium tracking-[-0.02em]">
                     Industry Experience
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
-                    From frontend integration and Django backends to predictive
-                    ML and retail pharmacy data analytics.
+                    From web foundations and Python OOP to predictive ML and
+                    pharmacy business data.
                   </p>
                   <ol className="relative mt-7">
                     <span
@@ -568,8 +586,9 @@ export default function App() {
                           >
                             {exp.company}
                           </div>
-                          <div className="font-mono text-[11px] text-dim">
-                            {exp.role} · {exp.period}
+                          <div className="mt-0.5 font-mono text-[11px] text-dim">
+                            <div>{exp.role}</div>
+                            <div>{exp.period}</div>
                           </div>
                         </div>
                       </li>
@@ -616,8 +635,8 @@ export default function App() {
                             isActive ? "border-ember/40" : "border-line"
                           }`}
                         >
-                        <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                          <div>
+                        <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                          <div className="min-w-0">
                             <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.02em] md:text-3xl">
                               {exp.role}
                               {exp.isCurrent && (
@@ -637,9 +656,9 @@ export default function App() {
                             </a>
                           </div>
 
-                          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted text-right">
+                          <div className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted text-left sm:text-right">
                             <div>{exp.period}</div>
-                            <div className="text-dim">{exp.location}</div>
+                            <div className="mt-0.5 text-dim">{exp.location}</div>
                           </div>
                         </header>
 
