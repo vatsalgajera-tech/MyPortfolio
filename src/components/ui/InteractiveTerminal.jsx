@@ -11,7 +11,7 @@ const commands = {
   projects:
     "1. PolicyKart (Next.js, PostgreSQL, RBAC)\n2. Sales Analysis Dashboard (T-SQL, Power BI, Python — 58K+ records)\n3. Ride Fare & Time Delay Prediction (Python, Scikit-Learn)\n4. Smile Face Classification (TensorFlow, Keras, CNN)\n5. VendorBridge AI — Procurement ERP (MERN, AI Scoring)\n6. COVID-19 Analytics Dashboard (Python, Pandas, Seaborn)",
   skills:
-    "Languages: Python, SQL, Java, JavaScript, HTML5, CSS3\nData Science: NumPy, Pandas, Matplotlib, Seaborn, Scikit-Learn, TensorFlow, OpenCV\nBI: Power BI, Tableau\nBackend: FastAPI, Node.js, Express.js\nFrontend: React, Tailwind CSS, Vite\nDatabases: PostgreSQL, MySQL, MongoDB\nTools: Git, GitHub, Postman, Jupyter Notebook, VS Code\nCloud: Azure, Vercel",
+    "Languages & CS: SQL, Python, Java, JavaScript, HTML, CSS, Data Structures, Algorithms, OOP\nAnalytics & BI: Data Analysis, Cleaning, EDA, Visualization, Statistics, Power BI, DAX, T-SQL, Excel, Tableau\nData Science & AI: ML, Deep Learning, AI, Computer Vision, Digital Image Processing, Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn, TensorFlow, Keras, OpenCV\nWeb & DB: React.js, Next.js, Node.js, Express.js, Django, FastAPI, Tailwind CSS, JWT, RBAC, MySQL, PostgreSQL, MongoDB\nTools: Git, GitHub, Jupyter Notebook, Postman, Vercel",
   achievements:
     "1450+ problems solved across all platforms.\nCodeChef: 1783 rating (3★) — 698+ solved.\nLeetCode: 1460 rating — 210+ solved.\nCodeforces: 1186 rating — 115+ solved.\nHackerRank: 5★ — Python, Java, SQL.\nGeeksforGeeks: 151+ problems.\nCode360: 428+ submissions.\nGSSoC 2026 Open Source Contributor.\nOdoo x KSV Hackathon 2026 participant.",
   certifications:
