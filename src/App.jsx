@@ -403,9 +403,9 @@ export default function App() {
             <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5">
               {[
                 { n: 1450, s: "+", d: 0, l: "DSA problems" },
+                { n: 5, s: "★", d: 0, l: "HackerRank" },
                 { n: 1783, s: "", d: 0, l: "CodeChef rating" },
-                { n: 5, s: "★", d: 0, l: "HackerRank · Python, SQL" },
-                { n: 6, s: "", d: 0, l: "Projects" },
+                { n: 10, s: "+", d: 0, l: "Projects" },
                 { n: 8.03, s: "", d: 2, l: "MCA CGPA" },
               ].map((stat) => (
                 <div key={stat.l} className="flex flex-col gap-1.5">
@@ -440,12 +440,13 @@ export default function App() {
 
             <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-7">
-                <p className="text-balance text-2xl font-medium leading-[1.3] tracking-[-0.02em] text-fg md:text-3xl">
-                  I&apos;m pursuing an MCA at Dharmsinh Desai University while
-                  working as a Data Analyst Intern at Medkart Pharmacy, bridging
-                  analytical rigor with production software engineering.
+                <p className="text-balance text-xl font-normal leading-[1.5] tracking-[-0.015em] text-fg md:text-2xl">
+                  Currently an MCA candidate at Dharmsinh Desai University and a
+                  Data Analyst Intern at Medkart Pharmacy, where I use SQL and
+                  Python to turn retail pharmacy data into clear operational
+                  insights.
                 </p>
-                <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
+                <p className="mt-6 max-w-2xl text-base leading-[1.75] text-muted md:text-[17px]">
                   Across data analytics, predictive modeling, and full-stack
                   architecture, I engineer systems that turn complex operational
                   data into measurable decisions — from star-schema Power BI

@@ -76,7 +76,7 @@ export default function HeroCanvas() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 opacity-75"
+      className="pointer-events-none fixed inset-0 z-0 opacity-35"
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="h-full w-full" />
